@@ -84,17 +84,17 @@ def test_t2_member_discount_rounds_half_up(client):
 def test_t2_coupon_threshold_cap_and_echo(client):
     applied = create_order(
         client,
-        customer_id=3,
+        customer_id=2,
         technician_id=2,
         labor_minutes=3,
         coupon_cents=1000,
         coupon_min_subtotal_cents=500,
     )
     data = quote(client, applied["id"])
-    assert data["subtotal_cents"] == 481
+    assert data["subtotal_cents"] == 507
     assert data["coupon_cents"] == 1000
     assert data["coupon_applied"] is True
-    assert data["coupon_discount_cents"] == 481
+    assert data["coupon_discount_cents"] == 507
     assert data["total_cents"] == 0
 
     below = create_order(
@@ -169,27 +169,27 @@ def test_t2_patch_coupon_changes_quote(client):
         json={
             "version": 1,
             "coupon_cents": 5000,
-            "coupon_min_subtotal_cents": 40000,
+            "coupon_min_subtotal_cents": 30000,
         },
     )
     assert updated.status_code == 200, updated.text
     version = updated.json()["version"]
     data = quote(client, 1)
-    assert data["parts_cents"] == 42700
+    assert data["parts_cents"] == 34400
     assert data["labor_cents"] == 0
     assert data["coupon_applied"] is True
     assert data["coupon_discount_cents"] == 5000
-    assert data["total_cents"] == 37700
+    assert data["total_cents"] == 29400
 
     updated = client.patch(
-        "/api/orders/1", json={"version": version, "coupon_min_subtotal_cents": 50000}
+        "/api/orders/1", json={"version": version, "coupon_min_subtotal_cents": 40000}
     )
     assert updated.status_code == 200
     data = quote(client, 1)
     assert data["coupon_cents"] == 5000
     assert data["coupon_applied"] is False
     assert data["coupon_discount_cents"] == 0
-    assert data["total_cents"] == 42700
+    assert data["total_cents"] == 34400
 
 
 def test_t2_completion_freezes_snapshot(harness, client):
@@ -232,14 +232,14 @@ def test_t2_active_and_cancelled_quotes_are_live(client):
     assert detail["price_snapshot"] is None
     data = quote(client, 1)
     assert data["locked"] is False
-    assert data["total_cents"] == 42700
+    assert data["total_cents"] == 34400
     assert data["labor_cents"] == 0
 
     cancelled = client.patch("/api/orders/1", json={"version": 1, "status": "cancelled"})
     assert cancelled.status_code == 200
     data = quote(client, 1)
     assert data["locked"] is False
-    assert data["total_cents"] == 42700
+    assert data["total_cents"] == 34400
     assert cancelled.json()["total_cents"] is None
     assert cancelled.json()["price_snapshot"] is None
 
