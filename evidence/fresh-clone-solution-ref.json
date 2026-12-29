@@ -1,0 +1,105 @@
+{
+  "started_at": "2026-12-29T05:25:32.835928+00:00",
+  "checks": {
+    "npm_ci": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe D:\\ClawHunt\\.workbuddy\\npm-cli\\package\\bin\\npm-cli.js ci --no-audit --no-fund",
+      "exit_code": 0,
+      "stdout": "\nadded 186 packages in 9s\n",
+      "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\n",
+      "duration_s": 8.86
+    },
+    "public_backend": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q backend/tests",
+      "exit_code": 0,
+      "stdout": "..........                                                               [100%]\n============================== warnings summary ===============================\n..\\..\\..\\..\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\nbackend/tests/test_public_api.py: 10 warnings\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\alembic\\config.py:598: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.\n    util.warn_deprecated(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 11 warnings in 1.76s\n",
+      "stderr": "",
+      "duration_s": 3.218,
+      "summary": {
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    },
+    "public_frontend": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run",
+      "exit_code": 0,
+      "stdout": "\n RUN  v2.1.9 D:/ClawHunt/tmp/p18840-clone-r2/solution-ref/workspace/web\n\n ✓ src/test/App.test.tsx (6 tests) 919ms\n   ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 352ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  13:25:46\n   Duration  2.17s (transform 177ms, setup 107ms, collect 416ms, tests 919ms, environment 415ms, prepare 100ms)\n\n",
+      "stderr": "",
+      "duration_s": 2.61,
+      "summary": {
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "typecheck": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/typescript/bin/tsc --noEmit",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 1.281
+    },
+    "web_build": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vite/bin/vite.js build",
+      "exit_code": 0,
+      "stdout": "vite v5.4.14 building for production...\ntransforming...\n✓ 37 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.30 kB\ndist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB\ndist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB\n✓ built in 490ms\n",
+      "stderr": "",
+      "duration_s": 0.844
+    },
+    "backend_verifier": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/tests -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "..........................................                               [100%]\n42 passed in 57.71s\n",
+      "stderr": "",
+      "duration_s": 58.922,
+      "summary": {
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    },
+    "frontend_verifier": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts",
+      "exit_code": 0,
+      "stdout": "\n RUN  v2.1.9 D:/ClawHunt/tmp/p18840-clone-r2/solution-ref/workspace/web/.verifier-tests\n\n ✓ list.test.tsx (6 tests) 942ms\n   ✓ T4 list > sends sla_state and keeps filters across pages 384ms\n   ✓ T4 list > ignores stale list responses 405ms\n ✓ drawer.test.tsx (6 tests) 1177ms\n   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 311ms\n\n Test Files  2 passed (2)\n      Tests  12 passed (12)\n   Start at  13:26:50\n   Duration  2.37s (transform 149ms, setup 224ms, collect 674ms, tests 2.12s, environment 847ms, prepare 218ms)\n\n",
+      "stderr": "",
+      "duration_s": 2.891,
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      }
+    },
+    "e2e": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/e2e -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "...............                                                          [100%]\n15 passed in 33.62s\n",
+      "stderr": "",
+      "duration_s": 35.109,
+      "summary": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    }
+  },
+  "pass": true,
+  "worktree": "D:\\ClawHunt\\tmp\\p18840-clone-r2\\solution-ref",
+  "commit": "543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28",
+  "node_version": "v24.22.3",
+  "python": "3.10.11",
+  "dependency_versions": {
+    "fastapi": "0.115.14",
+    "sqlalchemy": "2.0.41",
+    "alembic": "1.16.5",
+    "pytest": "8.4.1",
+    "httpx": "0.28.1",
+    "playwright": "1.51.0"
+  },
+  "duration_s": 114.906,
+  "finished_at": "2026-12-29T05:27:27.742176+00:00"
+}

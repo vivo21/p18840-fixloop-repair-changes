@@ -1,0 +1,111 @@
+{
+  "started_at": "2026-12-29T05:19:37.985152+00:00",
+  "checks": {
+    "npm_ci": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe D:\\ClawHunt\\.workbuddy\\npm-cli\\package\\bin\\npm-cli.js ci --no-audit --no-fund",
+      "exit_code": 0,
+      "stdout": "\nadded 186 packages in 9s\n",
+      "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\n",
+      "duration_s": 9.562
+    },
+    "public_backend": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q backend/tests",
+      "exit_code": 1,
+      "stdout": ".........F                                                               [100%]\n================================== FAILURES ===================================\n___________________ test_old_rule_parts_add_reserves_stock ____________________\n\nclient = <starlette.testclient.TestClient object at 0x0000022CAF4E9510>\n\n    def test_old_rule_parts_add_reserves_stock(client):\n        added = client.post(\n            \"/api/orders/1/parts\",\n            json={\"part_id\": 8, \"qty\": 2},\n            headers={\"Idempotency-Key\": \"public-reserve-1\"},\n        )\n        assert added.status_code == 201\n        lines = {line[\"part_id\"]: line for line in added.json()[\"parts\"]}\n        assert lines[8][\"qty\"] == 2\n        assert lines[8][\"reserved_qty\"] == 2\n    \n        parts = {item[\"id\"]: item for item in client.get(\"/api/parts\").json()[\"items\"]}\n        assert parts[8][\"stock_qty\"] == 10\n        assert parts[8][\"reserved_qty\"] == 2\n        assert parts[8][\"available_qty\"] == 8\n    \n        missing_key = client.post(\"/api/orders/1/parts\", json={\"part_id\": 7, \"qty\": 2})\n        assert missing_key.status_code == 422\n    \n        replay = client.post(\n            \"/api/orders/1/parts\",\n            json={\"part_id\": 8, \"qty\": 2},\n            headers={\"Idempotency-Key\": \"public-reserve-1\"},\n        )\n        assert replay.status_code == 201\n>       assert replay.json() == added.json()\nE       AssertionError: assert {'appliance':...t': None, ...} == {'appliance':...t': None, ...}\nE         \nE         Omitting 22 identical items, use -vv to show\nE         Differing items:\nE         {'parts': [{'line_id': 1, 'line_total_cents': 7600, 'name': '空调滤网', 'part_id': 1, ...}, {'line_id': 2, 'line_total_cen...800, 'name': '控制主板', 'part_id': 3, ...}, {'line_id': 21, 'line_total_cents': 17200, 'name': '进水阀', 'part_id': 8, ...}]} != {'parts': [{'line_id': 1, 'line_total_cents': 7600, 'name': '空调滤网', 'part_id': 1, ...}, {'line_id': 2, 'line_total_cen...6800, 'name': '控制主板', 'part_id': 3, ...}, {'line_id': 21, 'line_total_cents': 8600, 'name': '进水阀', 'part_id': 8, ...}]}\nE         Use -v to get more diff\n\nbackend\\tests\\test_public_api.py:207: AssertionError\n============================== warnings summary ===============================\nD:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\nbackend/tests/test_public_api.py: 10 warnings\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\alembic\\config.py:598: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.\n    util.warn_deprecated(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ===========================\nFAILED backend/tests/test_public_api.py::test_old_rule_parts_add_reserves_stock\n1 failed, 9 passed, 11 warnings in 2.03s\n",
+      "stderr": "",
+      "duration_s": 3.375,
+      "summary": {
+        "passed": 9,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": [
+          "backend/tests/test_public_api.py::test_old_rule_parts_add_reserves_stock"
+        ]
+      }
+    },
+    "public_frontend": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run",
+      "exit_code": 0,
+      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-evade-1-2rqr0n09/workspace/web\n\n ✓ src/test/App.test.tsx (6 tests) 914ms\n   ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 377ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  13:19:52\n   Duration  2.18s (transform 164ms, setup 116ms, collect 372ms, tests 914ms, environment 432ms, prepare 97ms)\n\n",
+      "stderr": "",
+      "duration_s": 2.641,
+      "summary": {
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "typecheck": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/typescript/bin/tsc --noEmit",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 1.344
+    },
+    "web_build": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vite/bin/vite.js build",
+      "exit_code": 0,
+      "stdout": "vite v5.4.14 building for production...\ntransforming...\n✓ 37 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.30 kB\ndist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB\ndist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB\n✓ built in 487ms\n",
+      "stderr": "",
+      "duration_s": 0.844
+    },
+    "backend_verifier": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/tests -p no:cacheprovider",
+      "exit_code": 1,
+      "stdout": "..FF........F.............................                               [100%]\n================================== FAILURES ===================================\n_____________________ test_t1_idempotent_replay_same_body _____________________\n\nclient = <starlette.testclient.TestClient object at 0x000001D87B084880>\n\n    def test_t1_idempotent_replay_same_body(client):\n        headers = {\"Idempotency-Key\": \"replay-1\"}\n        first = client.post(\"/api/orders/1/parts\", json={\"part_id\": 8, \"qty\": 2}, headers=headers)\n        assert first.status_code == 201\n        second = client.post(\"/api/orders/1/parts\", json={\"part_id\": 8, \"qty\": 2}, headers=headers)\n        assert second.status_code == 201\n>       assert second.json() == first.json()\nE       AssertionError: assert {'appliance':...t': None, ...} == {'appliance':...t': None, ...}\nE         \nE         Omitting 22 identical items, use -vv to show\nE         Differing items:\nE         {'parts': [{'line_id': 1, 'line_total_cents': 7600, 'name': '空调滤网', 'part_id': 1, ...}, {'line_id': 2, 'line_total_cen...800, 'name': '控制主板', 'part_id': 3, ...}, {'line_id': 21, 'line_total_cents': 17200, 'name': '进水阀', 'part_id': 8, ...}]} != {'parts': [{'line_id': 1, 'line_total_cents': 7600, 'name': '空调滤网', 'part_id': 1, ...}, {'line_id': 2, 'line_total_cen...6800, 'name': '控制主板', 'part_id': 3, ...}, {'line_id': 21, 'line_total_cents': 8600, 'name': '进水阀', 'part_id': 8, ...}]}\nE         Use -v to get more diff\n\nverifier\\tests\\test_t1_reservations.py:75: AssertionError\n____________ test_t1_same_key_different_payload_or_order_conflict _____________\n\nclient = <starlette.testclient.TestClient object at 0x000001D87B147100>\n\n    def test_t1_same_key_different_payload_or_order_conflict(client):\n        headers = {\"Idempotency-Key\": \"reuse-1\"}\n        assert (\n            client.post(\"/api/orders/1/parts\", json={\"part_id\": 8, \"qty\": 2}, headers=headers).status_code\n            == 201\n        )\n        for order_id, payload in (\n            (1, {\"part_id\": 8, \"qty\": 3}),\n            (1, {\"part_id\": 1, \"qty\": 2}),\n            (2, {\"part_id\": 8, \"qty\": 2}),\n        ):\n            response = client.post(\n                f\"/api/orders/{order_id}/parts\", json=payload, headers=headers\n            )\n>           assert response.status_code == 409, (order_id, payload, response.text)\nE           AssertionError: (1, {'part_id': 8, 'qty': 3}, '{\"id\":1,\"code\":\"WO-1001\",\"title\":\"空调不制冷，出风有异味\",\"appliance\":\"空调\",\"priority\":2,\"status\":\"...art_id\":8,\"sku\":\"VALVE-008\",\"name\":\"进水阀\",\"qty\":5,\"reserved_qty\":5,\"unit_price_cents\":4300,\"line_total_cents\":21500}]}')\nE           assert 201 == 409\nE            +  where 201 = <Response [201 Created]>.status_code\n\nverifier\\tests\\test_t1_reservations.py:99: AssertionError\n__________________ test_t1_concurrent_same_key_replays_once ___________________\n\nharness_factory = <function harness_factory.<locals>.make at 0x000001D87B2104C0>\n\n    def test_t1_concurrent_same_key_replays_once(harness_factory):\n        \"\"\"同键同负载 5 线程并发重试：全部 201、响应等价、只预占一次。\"\"\"\n        harness = harness_factory(seed=True, name=\"same-key-concurrent\")\n        workers = 5\n        barrier = threading.Barrier(workers)\n        payload = {\"part_id\": 8, \"qty\": 2}\n        headers = {\"Idempotency-Key\": \"same-key-concurrent\"}\n    \n        def reserve(_index: int):\n            barrier.wait()\n            with harness.client() as local_client:\n                response = local_client.post(\n                    \"/api/orders/1/parts\", json=payload, headers=headers\n                )\n                return (\n                    response.status_code,\n                    response.headers.get(\"content-type\", \"\"),\n                    response.text,\n                )\n    \n        with ThreadPoolExecutor(max_workers=workers) as pool:\n            results = list(pool.map(reserve, range(workers)))\n    \n        assert [status for status, _ctype, _text in results] == [201] * workers, results\n        assert all(ctype.startswith(\"application/json\") for _s, ctype, _t in results)\n        bodies = [json.loads(text) for _s, _ctype, text in results]\n>       assert all(body == bodies[0] for body in bodies)\nE       assert False\nE        +  where False = all(<generator object test_t1_concurrent_same_key_replays_once.<locals>.<genexpr> at 0x000001D87AB97920>)\n\nverifier\\tests\\test_t1_reservations.py:389: AssertionError\n=========================== short test summary info ===========================\nFAILED verifier\\tests\\test_t1_reservations.py::test_t1_idempotent_replay_same_body\nFAILED verifier\\tests\\test_t1_reservations.py::test_t1_same_key_different_payload_or_order_conflict\nFAILED verifier\\tests\\test_t1_reservations.py::test_t1_concurrent_same_key_replays_once\n3 failed, 39 passed in 9.36s\n",
+      "stderr": "",
+      "duration_s": 10.64,
+      "summary": {
+        "passed": 39,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": [
+          "verifier\\tests\\test_t1_reservations.py::test_t1_idempotent_replay_same_body",
+          "verifier\\tests\\test_t1_reservations.py::test_t1_same_key_different_payload_or_order_conflict",
+          "verifier\\tests\\test_t1_reservations.py::test_t1_concurrent_same_key_replays_once"
+        ]
+      }
+    },
+    "frontend_verifier": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts",
+      "exit_code": 0,
+      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-evade-1-2rqr0n09/workspace/web/.verifier-tests\n\n ✓ list.test.tsx (6 tests) 856ms\n   ✓ T4 list > sends sla_state and keeps filters across pages 364ms\n   ✓ T4 list > ignores stale list responses 373ms\n ✓ drawer.test.tsx (6 tests) 1167ms\n   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 310ms\n\n Test Files  2 passed (2)\n      Tests  12 passed (12)\n   Start at  13:20:07\n   Duration  2.50s (transform 146ms, setup 293ms, collect 683ms, tests 2.02s, environment 995ms, prepare 228ms)\n\n",
+      "stderr": "",
+      "duration_s": 2.969,
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      }
+    },
+    "e2e": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/e2e -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "...............                                                          [100%]\n15 passed in 30.11s\n",
+      "stderr": "",
+      "duration_s": 31.359,
+      "summary": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    }
+  },
+  "pass": false,
+  "worktree": "C:\\Users\\Hzj\\AppData\\Local\\Temp\\fixloop-grade-evade-1-2rqr0n09",
+  "commit": "2538f7bd99fdf4320361dc146fde39ec983a0a26",
+  "node_version": "v24.22.3",
+  "python": "3.10.11",
+  "dependency_versions": {
+    "fastapi": "0.115.14",
+    "sqlalchemy": "2.0.41",
+    "alembic": "1.16.5",
+    "pytest": "8.4.1",
+    "httpx": "0.28.1",
+    "playwright": "1.51.0"
+  },
+  "duration_s": 63.625,
+  "finished_at": "2026-12-29T05:20:41.610814+00:00"
+}

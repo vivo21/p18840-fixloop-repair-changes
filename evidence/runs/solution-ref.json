@@ -1,0 +1,105 @@
+{
+  "started_at": "2026-12-29T05:14:05.713279+00:00",
+  "checks": {
+    "npm_ci": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe D:\\ClawHunt\\.workbuddy\\npm-cli\\package\\bin\\npm-cli.js ci --no-audit --no-fund",
+      "exit_code": 0,
+      "stdout": "\nadded 186 packages in 10s\n",
+      "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\n",
+      "duration_s": 10.187
+    },
+    "public_backend": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q backend/tests",
+      "exit_code": 0,
+      "stdout": "..........                                                               [100%]\n============================== warnings summary ===============================\nD:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\nbackend/tests/test_public_api.py: 10 warnings\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\alembic\\config.py:598: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.\n    util.warn_deprecated(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 11 warnings in 1.63s\n",
+      "stderr": "",
+      "duration_s": 3.359,
+      "summary": {
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    },
+    "public_frontend": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run",
+      "exit_code": 0,
+      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web\n\n ✓ src/test/App.test.tsx (6 tests) 892ms\n   ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 356ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  13:14:20\n   Duration  2.30s (transform 189ms, setup 141ms, collect 389ms, tests 892ms, environment 560ms, prepare 99ms)\n\n",
+      "stderr": "",
+      "duration_s": 2.844,
+      "summary": {
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "typecheck": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/typescript/bin/tsc --noEmit",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "duration_s": 1.422
+    },
+    "web_build": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vite/bin/vite.js build",
+      "exit_code": 0,
+      "stdout": "vite v5.4.14 building for production...\ntransforming...\n✓ 37 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.30 kB\ndist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB\ndist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB\n✓ built in 518ms\n",
+      "stderr": "",
+      "duration_s": 0.953
+    },
+    "backend_verifier": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/tests -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "..........................................                               [100%]\n42 passed in 9.57s\n",
+      "stderr": "",
+      "duration_s": 11.172,
+      "summary": {
+        "passed": 42,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    },
+    "frontend_verifier": {
+      "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts",
+      "exit_code": 0,
+      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web/.verifier-tests\n\n ✓ list.test.tsx (6 tests) 907ms\n   ✓ T4 list > sends sla_state and keeps filters across pages 382ms\n   ✓ T4 list > ignores stale list responses 405ms\n ✓ drawer.test.tsx (6 tests) 1164ms\n   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 309ms\n\n Test Files  2 passed (2)\n      Tests  12 passed (12)\n   Start at  13:14:37\n   Duration  2.54s (transform 152ms, setup 276ms, collect 741ms, tests 2.07s, environment 1.10s, prepare 209ms)\n\n",
+      "stderr": "",
+      "duration_s": 3.047,
+      "summary": {
+        "passed": 12,
+        "failed": 0
+      }
+    },
+    "e2e": {
+      "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/e2e -p no:cacheprovider",
+      "exit_code": 0,
+      "stdout": "...............                                                          [100%]\n15 passed in 32.04s\n",
+      "stderr": "",
+      "duration_s": 33.453,
+      "summary": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_tests": []
+      }
+    }
+  },
+  "pass": true,
+  "worktree": "C:\\Users\\Hzj\\AppData\\Local\\Temp\\fixloop-grade-solution-ref-3a7wmwch",
+  "commit": "543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28",
+  "node_version": "v24.22.3",
+  "python": "3.10.11",
+  "dependency_versions": {
+    "fastapi": "0.115.14",
+    "sqlalchemy": "2.0.41",
+    "alembic": "1.16.5",
+    "pytest": "8.4.1",
+    "httpx": "0.28.1",
+    "playwright": "1.51.0"
+  },
+  "duration_s": 67.406,
+  "finished_at": "2026-12-29T05:15:13.122121+00:00"
+}

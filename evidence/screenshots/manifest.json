@@ -1,0 +1,458 @@
+{
+  "generated_at": "2026-12-29T05:13:30.515264+00:00",
+  "base_url": "http://127.0.0.1:65112",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "browser": "Microsoft Edge (Chromium), headless, channel=msedge",
+  "clock": "FIXLOOP_NOW=2026-12-21T06:00:00Z",
+  "page_errors": [],
+  "screenshots": [
+    {
+      "file": "01-dashboard-default.png",
+      "caption": "主视图：默认工单列表，汇总 16 条、第 1 / 2 页、本页 8 行，全部中文标签。",
+      "assertions": [
+        "summary-total=16",
+        "pagination=第 1 / 2 页",
+        "order-row=8"
+      ],
+      "expected": {
+        "summary_total": "16",
+        "page": "1/2",
+        "rows": 8
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 329445,
+      "sha256": "67eed38392214675d9cb6913a1e61e24ff9a711760d773a8cb57f1bfc3eacd93"
+    },
+    {
+      "file": "02-dashboard-sla-breached.png",
+      "caption": "列表：SLA 筛选「已超时」，共 12 条、第 1 页 8 行；summary 随筛选变化，徽标全为中文「已超时」。",
+      "assertions": [
+        "summary-total=12",
+        "sla-filter=breached",
+        "order-row=8",
+        "order-sla all=已超时"
+      ],
+      "expected": {
+        "summary_total": "12",
+        "sla_filter": "breached",
+        "rows": 8
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 329194,
+      "sha256": "7bd1b93967ceaaf105f8c085b5a01b2ff671a5b1d13e7841c3d14668c3eb938a"
+    },
+    {
+      "file": "03-dashboard-sla-page2.png",
+      "caption": "列表：SLA「已超时」点击下一页到第 2 / 2 页，筛选保留，本页 4 行；无残留 toast。",
+      "assertions": [
+        "summary=12",
+        "page=2/2",
+        "sla-filter=breached",
+        "order-row=4"
+      ],
+      "expected": {
+        "total": "12",
+        "page": "2/2",
+        "sla_filter": "breached",
+        "rows": 4
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 296959,
+      "sha256": "4cc0dd70fef1236c864ae95990be29e11da3b6be8ad1105ee3408e319cb519ac"
+    },
+    {
+      "file": "04-prev-page-return.png",
+      "caption": "列表：点击上一页从第 2 / 2 页返回第 1 / 2 页，SLA 筛选保留；下一页按钮处于聚焦态。",
+      "assertions": [
+        "page=1/2",
+        "sla-filter=breached",
+        "order-row=8",
+        "focus=page-next"
+      ],
+      "expected": {
+        "page": "1/2",
+        "sla_filter": "breached",
+        "rows": 8
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 329281,
+      "sha256": "8b7d20563a215ad637a6b747e70d5a131ff808793fd8c5445ea66cc679079557"
+    },
+    {
+      "file": "05-dashboard-search-filter.png",
+      "caption": "列表：SLA「已超时」+ 搜索「空调」得到 3 条，筛选保留；状态为中文「待处理/待处理/已完成」。",
+      "assertions": [
+        "total=3",
+        "sla-filter=breached",
+        "search=空调",
+        "statuses=待处理/待处理/已完成"
+      ],
+      "expected": {
+        "total": "3",
+        "statuses": [
+          "待处理",
+          "待处理",
+          "已完成"
+        ]
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 190091,
+      "sha256": "a630796335146a96e1d78c2736cc21fb4eb4ef393ce70c219e1bd8299e20a829"
+    },
+    {
+      "file": "06-status-filter-in-progress.png",
+      "caption": "列表：状态筛选「维修中」得到 4 条，全部中文徽标。",
+      "assertions": [
+        "total=4",
+        "status-filter=in_progress",
+        "order-row=4",
+        "status all=维修中"
+      ],
+      "expected": {
+        "total": "4",
+        "rows": 4
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 296708,
+      "sha256": "91734155c861bc030175957ae7602a5b200f02cdaad99b582bc333e044ded44d"
+    },
+    {
+      "file": "07-priority-filter-urgent.png",
+      "caption": "列表：优先级筛选「紧急」得到 4 条，优先级徽标为中文「紧急」。",
+      "assertions": [
+        "total=4",
+        "priority-filter=1",
+        "order-row=4"
+      ],
+      "expected": {
+        "total": "4",
+        "rows": 4
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 294567,
+      "sha256": "90b10c4ab05145a562efdbb9124975e14bed3dd37b63b3dc9436d997a818eaf1"
+    },
+    {
+      "file": "08-empty-state.png",
+      "caption": "列表：搜索「不存在的工单」无结果，empty-state 显示「没有符合条件的工单」。",
+      "assertions": [
+        "total=0",
+        "empty-state=没有符合条件的工单"
+      ],
+      "expected": {
+        "total": "0",
+        "empty_state": "没有符合条件的工单"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 163390,
+      "sha256": "e41d26fde2a2ac06ac1f74389caf40a97e4033bbe07e9865043a1ae98c76f93f"
+    },
+    {
+      "file": "09-reset-filters-focus.png",
+      "caption": "列表：点击重置后搜索/状态/优先级/SLA 全部清空并回到 16 条第 1 页；搜索框聚焦。",
+      "assertions": [
+        "total=16",
+        "search empty",
+        "status empty",
+        "priority empty",
+        "sla empty"
+      ],
+      "expected": {
+        "total": "16",
+        "reset": true
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 331151,
+      "sha256": "bad03046144b9c226e1159ac1e16a7c81005a0cfb6a44873c172f1548b827302"
+    },
+    {
+      "file": "10-loading-state.png",
+      "caption": "列表加载态：列表请求被浏览器路由挂起时显示「正在加载工单…」（真实 App + 受控延迟）。",
+      "assertions": [
+        "loading-state=正在加载工单"
+      ],
+      "expected": {
+        "loading": true
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 164518,
+      "sha256": "88b39a25a6ef7004e5827d11991e693965473d8e5e319b4c15adc5ea9fd3b515"
+    },
+    {
+      "file": "11-error-state.png",
+      "caption": "列表错误态：列表请求返回 500 时显示中文「加载失败，请稍后重试」（真实 App + 受控错误响应）。",
+      "assertions": [
+        "error-state=加载失败，请稍后重试"
+      ],
+      "expected": {
+        "error": "加载失败，请稍后重试"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 164119,
+      "sha256": "c9801b062bc4289df3d7c287b21f8172313c1df3b5623bfa7612db66d08c7503"
+    },
+    {
+      "file": "12-order-drawer-quote.png",
+      "caption": "详情抽屉（滚动到底部）：WO-1007 费用五行——备件 ¥427.00 / 工时 ¥159.00 / 会员优惠 ¥7.95 / 优惠券 ¥0.00 / 合计 ¥578.05；DOM 同时断言 SLA 已超时。",
+      "assertions": [
+        "quote-total=¥578.05",
+        "quote-member-discount=¥7.95",
+        "quote-coupon=¥0.00",
+        "detail-sla-state=已超时"
+      ],
+      "expected": {
+        "quote_total": "¥578.05",
+        "member_discount": "¥7.95",
+        "coupon": "¥0.00"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 141254,
+      "sha256": "3b9b153267634f3a752fd851e7f8efc212630ca2cd459cdb25d542a78f468d72"
+    },
+    {
+      "file": "13-order-part-added.png",
+      "caption": "详情抽屉：WO-1007 添加「空调滤网 ×1」成功，toast「备件已添加」，备件行 3 行，合计刷新为 ¥616.05。",
+      "assertions": [
+        "toast=备件已添加",
+        "quote-parts=¥465.00",
+        "quote-total=¥616.05",
+        "part-line=3"
+      ],
+      "expected": {
+        "quote_parts": "¥465.00",
+        "quote_total": "¥616.05",
+        "part_lines": 3
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 146818,
+      "sha256": "c252fa441a322b402c8606bd762c5e46cda10f8d7aa0116615ab60f5ae67b40e"
+    },
+    {
+      "file": "14-insufficient-stock.png",
+      "caption": "详情抽屉：WO-1001 添加「风扇电机 ×3」超过可用量 2，parts-error 显示中文「库存不足，请调整数量」，抽屉保持打开且无成功提示。",
+      "assertions": [
+        "parts-error=库存不足，请调整数量",
+        "drawer=open",
+        "toast=0",
+        "quote-total=¥344.00"
+      ],
+      "expected": {
+        "parts_error": "库存不足，请调整数量",
+        "drawer_open": true,
+        "toast": 0
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 144931,
+      "sha256": "a73d3247f79f4d8dad140496d1b581112ecaa122bcff3dfcf8ee3bcf83de5517"
+    },
+    {
+      "file": "15-add-part-idempotency-error.png",
+      "caption": "详情抽屉：添加备件收到 409 idempotency_key_reused（受控响应），parts-error 显示中文「本次提交已失效，请重试」，抽屉保持、无成功 toast。",
+      "assertions": [
+        "parts-error=本次提交已失效，请重试",
+        "drawer=open",
+        "toast=0"
+      ],
+      "expected": {
+        "parts_error": "本次提交已失效，请重试"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 144046,
+      "sha256": "caa262fff303b28247483bea157a482271310fe3d83e3e744107f6b294058403"
+    },
+    {
+      "file": "16-add-part-unknown-error.png",
+      "caption": "详情抽屉：添加备件收到未知错误码（受控响应），parts-error 回退为中文「操作失败，请稍后重试」，抽屉保持、无成功 toast。",
+      "assertions": [
+        "parts-error=操作失败，请稍后重试",
+        "drawer=open",
+        "toast=0"
+      ],
+      "expected": {
+        "parts_error": "操作失败，请稍后重试"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 143717,
+      "sha256": "555c097052d7777cf0779d32bf7ef8c165302dd8a9bd9938e085d74b0627d425"
+    },
+    {
+      "file": "17-assign-success.png",
+      "caption": "列表：WO-1001 在详情选择赵师傅并点击「派单」成功，toast「工单已更新」，状态变为中文「已派单」。",
+      "assertions": [
+        "toast=工单已更新",
+        "order-status=已派单",
+        "drawer=closed"
+      ],
+      "expected": {
+        "toast": "工单已更新",
+        "status": "已派单"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 179604,
+      "sha256": "5c5139af6b29270c57a2f2d94e331e9d420d4ce19fc2ba3ba7ff6b0e1f84036b"
+    },
+    {
+      "file": "18-start-success.png",
+      "caption": "列表：WO-1004 点击「开始维修」成功，toast「工单已更新」，状态变为中文「维修中」。",
+      "assertions": [
+        "toast=工单已更新",
+        "order-status=维修中",
+        "drawer=closed"
+      ],
+      "expected": {
+        "toast": "工单已更新",
+        "status": "维修中"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 179286,
+      "sha256": "4d07cbaebc78417a9168bfeb4d76b056e971d181e63a5f314aa9c17b12d64ee8"
+    },
+    {
+      "file": "19-cancel-success.png",
+      "caption": "列表：WO-1002 点击「取消工单」成功，toast「工单已更新」，状态变为中文「已取消」。",
+      "assertions": [
+        "toast=工单已更新",
+        "order-status=已取消",
+        "drawer=closed"
+      ],
+      "expected": {
+        "toast": "工单已更新",
+        "status": "已取消"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 179722,
+      "sha256": "bde0df255b459b77c714352828fc51f21597977f7ea7e26b1fb8cb87b42a1ad3"
+    },
+    {
+      "file": "20-version-conflict.png",
+      "caption": "详情抽屉：WO-1006 打开后被外部请求更新版本，点击「开始维修」收到 409，drawer-error 显示中文「工单已被其他人更新，请重新加载后再试。」，抽屉不关闭、无成功 toast。",
+      "assertions": [
+        "drawer-error=工单已被其他人更新，请重新加载后再试。",
+        "drawer=open",
+        "toast=0"
+      ],
+      "expected": {
+        "drawer_error": "工单已被其他人更新，请重新加载后再试。"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 143270,
+      "sha256": "5e82fa4eeb3ec47e1f0501c4aa25e6e043004633e150bcf0e9b95d059a61f91d"
+    },
+    {
+      "file": "21-complete-locked-quote.png",
+      "caption": "详情抽屉（滚动到底部）：WO-1009 点击「完成维修」后重新打开，quote-locked 显示「价格已锁定」，合计仍为 ¥226.00；DOM 同时断言状态为已完成。",
+      "assertions": [
+        "toast=工单已更新",
+        "detail-status=已完成",
+        "quote-locked=价格已锁定",
+        "quote-total=¥226.00"
+      ],
+      "expected": {
+        "detail_status": "已完成",
+        "quote_locked": "价格已锁定",
+        "quote_total": "¥226.00"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 142081,
+      "sha256": "81b4a9efef652ec4605f29620035b0af93fcc177e2e3ca7cf90a4baaf67a8497"
+    },
+    {
+      "file": "22-double-click-single-reserve.png",
+      "caption": "详情抽屉：WO-1001 同步连点两次「添加备件」只预占一次，进水阀仅 1 行，合计 ¥387.00（未重复计费）。",
+      "assertions": [
+        "toast=备件已添加",
+        "quote-total=¥387.00",
+        "进水阀行=1",
+        "part-line=3"
+      ],
+      "expected": {
+        "quote_total": "¥387.00",
+        "water_valve_lines": 1
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 148677,
+      "sha256": "4bdf5325c7fe75a32f1ebca9faeb659c65f036832cbfccd350e6ede9f1d54b03"
+    },
+    {
+      "file": "23-drawer-closed.png",
+      "caption": "列表：打开 WO-1003 详情后点击「关闭」，抽屉关闭回到单条搜索结果列表，无残留 toast。",
+      "assertions": [
+        "drawer=closed",
+        "order-row=1",
+        "detail-code absent"
+      ],
+      "expected": {
+        "drawer_closed": true,
+        "rows": 1
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 173664,
+      "sha256": "7915b3fc88b7d73fb073a8a561149d8ced6315fa047aaecdf2c97644ad41f67b"
+    },
+    {
+      "file": "24-detail-loading-state.png",
+      "caption": "详情加载态：详情请求被浏览器路由挂起时，抽屉显示「正在读取工单…」（真实 App + 受控延迟）。",
+      "assertions": [
+        "detail-loading=正在读取工单"
+      ],
+      "expected": {
+        "detail_loading": true
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 110554,
+      "sha256": "65e0df1ea83f31f37762a0c7645fdb27046c8f3dfd824cacadd3c52ddd3031ea"
+    },
+    {
+      "file": "25-detail-error-state.png",
+      "caption": "详情错误态：详情请求返回 500 时抽屉显示中文「加载工单失败，请稍后重试」并保持打开（真实 App + 受控错误响应）。",
+      "assertions": [
+        "detail-error=加载工单失败，请稍后重试",
+        "drawer=open"
+      ],
+      "expected": {
+        "detail_error": "加载工单失败，请稍后重试"
+      },
+      "width": 1440,
+      "height": 900,
+      "bytes": 111883,
+      "sha256": "4615a0d4ad7f38515bf9233c848831b170f0c05aceceec5c9232c90f092d19b6"
+    }
+  ],
+  "unique_sha256": 25,
+  "count": 25,
+  "controlled_network_states": [
+    "10-loading-state.png",
+    "11-error-state.png",
+    "15-add-part-idempotency-error.png",
+    "16-add-part-unknown-error.png",
+    "24-detail-loading-state.png",
+    "25-detail-error-state.png"
+  ]
+}

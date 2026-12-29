@@ -1,0 +1,100 @@
+commit=543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28  pass=True  duration_s=67.406
+========================================================================
+[npm_ci] exit_code=0 duration_s=10.187
+$ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe D:\ClawHunt\.workbuddy\npm-cli\package\bin\npm-cli.js ci --no-audit --no-fund
+--- stdout ---
+
+added 186 packages in 10s
+--- stderr ---
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+========================================================================
+[public_backend] exit_code=0 duration_s=3.359
+$ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q backend/tests
+--- stdout ---
+..........                                                               [100%]
+============================== warnings summary ===============================
+D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\lib\site-packages\starlette\testclient.py:37
+  D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+backend/tests/test_public_api.py: 10 warnings
+  D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\lib\site-packages\alembic\config.py:598: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 11 warnings in 1.63s
+--- stderr ---
+
+========================================================================
+[public_frontend] exit_code=0 duration_s=2.844
+$ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vitest/vitest.mjs run
+--- stdout ---
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web
+
+ ✓ src/test/App.test.tsx (6 tests) 892ms
+   ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 356ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:14:20
+   Duration  2.30s (transform 189ms, setup 141ms, collect 389ms, tests 892ms, environment 560ms, prepare 99ms)
+--- stderr ---
+
+========================================================================
+[typecheck] exit_code=0 duration_s=1.422
+$ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/typescript/bin/tsc --noEmit
+--- stdout ---
+
+--- stderr ---
+
+========================================================================
+[web_build] exit_code=0 duration_s=0.953
+$ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vite/bin/vite.js build
+--- stdout ---
+vite v5.4.14 building for production...
+transforming...
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.30 kB
+dist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB
+dist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB
+✓ built in 518ms
+--- stderr ---
+
+========================================================================
+[backend_verifier] exit_code=0 duration_s=11.172
+$ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q verifier/tests -p no:cacheprovider
+--- stdout ---
+..........................................                               [100%]
+42 passed in 9.57s
+--- stderr ---
+
+========================================================================
+[frontend_verifier] exit_code=0 duration_s=3.047
+$ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts
+--- stdout ---
+
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web/.verifier-tests
+
+ ✓ list.test.tsx (6 tests) 907ms
+   ✓ T4 list > sends sla_state and keeps filters across pages 382ms
+   ✓ T4 list > ignores stale list responses 405ms
+ ✓ drawer.test.tsx (6 tests) 1164ms
+   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 309ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  13:14:37
+   Duration  2.54s (transform 152ms, setup 276ms, collect 741ms, tests 2.07s, environment 1.10s, prepare 209ms)
+--- stderr ---
+
+========================================================================
+[e2e] exit_code=0 duration_s=33.453
+$ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q verifier/e2e -p no:cacheprovider
+--- stdout ---
+...............                                                          [100%]
+15 passed in 32.04s
+--- stderr ---
+
