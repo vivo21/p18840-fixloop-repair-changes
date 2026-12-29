@@ -4,11 +4,7 @@ import Filters from "./components/Filters";
 import OrderDrawer from "./components/OrderDrawer";
 import OrdersTable from "./components/OrdersTable";
 import SummaryCards from "./components/SummaryCards";
-import type {
-  OrderPage,
-  OrderStatus,
-  OrderSummary,
-} from "./types";
+import type { OrderPage, OrderStatus, OrderSummary } from "./types";
 
 const EMPTY_SUMMARY: OrderSummary = {
   total: 0,
@@ -26,6 +22,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<OrderStatus | "">("");
   const [priority, setPriority] = useState("");
+  const [slaState, setSlaState] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize] = useState(8);
   const [data, setData] = useState<OrderPage | null>(null);
@@ -34,7 +31,6 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [toast, setToast] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
-
   useEffect(() => {
     setLoading(true);
     setError("");
@@ -42,9 +38,10 @@ export default function App() {
       search: search || undefined,
       status: status || undefined,
       priority: priority ? Number(priority) : undefined,
+      sla_state: slaState || undefined,
       page,
       page_size: pageSize,
-    })
+      })
       .then((result) => {
         setData(result);
         setLoading(false);
@@ -53,7 +50,7 @@ export default function App() {
         setError("加载失败，请稍后重试");
         setLoading(false);
       });
-  }, [search, status, priority, page, pageSize, refreshKey]);
+  }, [search, status, priority, slaState, page, pageSize, refreshKey]);
 
   useEffect(() => {
     if (!toast) return;
@@ -97,6 +94,7 @@ export default function App() {
             searchInput={searchInput}
             status={status}
             priority={priority}
+            slaState={slaState}
             onSearchInputChange={setSearchInput}
             onSearchSubmit={() => {
               setSearch(searchInput.trim());
@@ -110,11 +108,16 @@ export default function App() {
               setPriority(value);
               setPage(1);
             }}
+            onSlaChange={(value) => {
+              setSlaState(value);
+              setPage(1);
+            }}
             onReset={() => {
               setSearchInput("");
               setSearch("");
               setStatus("");
               setPriority("");
+              setSlaState("");
               setPage(1);
             }}
           />
