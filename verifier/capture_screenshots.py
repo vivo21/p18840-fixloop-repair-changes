@@ -182,7 +182,11 @@ def main() -> int:
                 expected: dict,
                 *,
                 drawer_bottom: bool = False,
+                toast_expected: bool = False,
             ):
+                page.wait_for_timeout(250)
+                if not toast_expected:
+                    assert page.locator('[data-testid="toast"]').count() == 0, name
                 if drawer_bottom:
                     scroll_drawer_bottom()
                 page.evaluate("window.scrollTo(0, 0)")
@@ -241,6 +245,12 @@ def main() -> int:
             wait_text(page, "pagination-summary", "第 1 / 2 页")
             assert page.input_value('[data-testid="sla-filter"]') == "breached"
             page.focus('[data-testid="page-next"]')
+            assert (
+                page.evaluate(
+                    "document.activeElement && document.activeElement.getAttribute('data-testid')"
+                )
+                == "page-next"
+            )
             shoot(
                 "04-prev-page-return.png",
                 "列表：点击上一页从第 2 / 2 页返回第 1 / 2 页，SLA 筛选保留；下一页按钮处于聚焦态。",
@@ -304,6 +314,12 @@ def main() -> int:
             assert page.input_value('[data-testid="search-input"]') == ""
             assert page.input_value('[data-testid="status-filter"]') == ""
             page.focus('[data-testid="search-input"]')
+            assert (
+                page.evaluate(
+                    "document.activeElement && document.activeElement.getAttribute('data-testid')"
+                )
+                == "search-input"
+            )
             shoot(
                 "09-reset-filters-focus.png",
                 "列表：点击重置后搜索/状态/优先级/SLA 全部清空并回到 16 条第 1 页；搜索框聚焦。",
@@ -382,6 +398,7 @@ def main() -> int:
                 ["toast=备件已添加", "quote-parts=¥465.00", "quote-total=¥616.05", "part-line=3"],
                 {"quote_parts": "¥465.00", "quote_total": "¥616.05", "part_lines": 3},
                 drawer_bottom=True,
+                toast_expected=True,
             )
             clear_toast()
 
@@ -477,6 +494,7 @@ def main() -> int:
                 "列表：WO-1001 在详情选择赵师傅并点击「派单」成功，toast「工单已更新」，状态变为中文「已派单」。",
                 ["toast=工单已更新", "order-status=已派单", "drawer=closed"],
                 {"toast": "工单已更新", "status": "已派单"},
+                toast_expected=True,
             )
             clear_toast()
 
@@ -494,6 +512,7 @@ def main() -> int:
                 "列表：WO-1004 点击「开始维修」成功，toast「工单已更新」，状态变为中文「维修中」。",
                 ["toast=工单已更新", "order-status=维修中", "drawer=closed"],
                 {"toast": "工单已更新", "status": "维修中"},
+                toast_expected=True,
             )
             clear_toast()
 
@@ -511,6 +530,7 @@ def main() -> int:
                 "列表：WO-1002 点击「取消工单」成功，toast「工单已更新」，状态变为中文「已取消」。",
                 ["toast=工单已更新", "order-status=已取消", "drawer=closed"],
                 {"toast": "工单已更新", "status": "已取消"},
+                toast_expected=True,
             )
             clear_toast()
 
@@ -592,6 +612,7 @@ def main() -> int:
                 ["toast=备件已添加", "quote-total=¥387.00", "进水阀行=1", "part-line=3"],
                 {"quote_total": "¥387.00", "water_valve_lines": 1},
                 drawer_bottom=True,
+                toast_expected=True,
             )
             clear_toast()
             page.click('[data-testid="drawer-close"]')
