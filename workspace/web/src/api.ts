@@ -46,7 +46,10 @@ export interface OrderQuery {
   page_size?: number;
 }
 
-export function fetchOrders(params: OrderQuery = {}): Promise<OrderPage> {
+export function fetchOrders(
+  params: OrderQuery = {},
+  signal?: AbortSignal,
+): Promise<OrderPage> {
   const query = new URLSearchParams();
   if (params.search) query.set("search", params.search);
   if (params.status) query.set("status", params.status);
@@ -55,7 +58,10 @@ export function fetchOrders(params: OrderQuery = {}): Promise<OrderPage> {
   if (params.page) query.set("page", String(params.page));
   if (params.page_size) query.set("page_size", String(params.page_size));
   const suffix = query.toString();
-  return request<OrderPage>(`/api/orders${suffix ? `?${suffix}` : ""}`);
+  return request<OrderPage>(
+    `/api/orders${suffix ? `?${suffix}` : ""}`,
+    signal ? { signal } : undefined,
+  );
 }
 
 export function fetchOrder(orderId: number): Promise<OrderDetail> {

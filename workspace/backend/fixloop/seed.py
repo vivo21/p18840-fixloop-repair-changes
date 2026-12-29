@@ -1,11 +1,15 @@
 """固定种子数据（全部为虚构）。"""
 from __future__ import annotations
 
+import json
+
 from sqlalchemy import func, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from .models import Customer, OrderPart, Part, Technician, WorkOrder
+from .models import Customer, Holiday, OrderPart, Part, Technician, WorkOrder
+from .billing import snapshot_text
+from .sla import compute_due_storage
 from .timeutil import parse_iso, to_storage
 
 
@@ -135,6 +139,19 @@ def seed_if_empty(engine: Engine) -> bool:
                         qty=qty,
                         added_at=created,
                     )
+                )
+        session.flush()
+        session.expire_all()
+        holidays = set(session.scalars(select(Holiday.date)).all())
+        for order in session.scalars(select(WorkOrder)).all():
+            order.sla_due_at = compute_due_storage(
+                order.created_at, order.priority, holidays
+            )
+            if order.status == "completed":
+                snapshot = json.loads(snapshot_text(order))
+                order.total_cents = snapshot["total_cents"]
+                order.price_snapshot_json = json.dumps(
+                    snapshot, ensure_ascii=False, sort_keys=True
                 )
         session.commit()
     return True

@@ -1,13 +1,16 @@
 """领域序列化与 v1 计价 / 状态规则。"""
 from __future__ import annotations
 
+import json
+
 from sqlalchemy.orm import Session
 
+from .clock import now as clock_now
 from .errors import DomainError
 from .models import OrderPart, Part, Technician, WorkOrder
+from .billing import compute_quote, quote_payload
+from .sla import sla_hours_for, sla_state_for
 from .timeutil import iso
-
-LABOR_FLAT_CENTS = 5000
 
 ORDER_STATUSES = ["open", "assigned", "in_progress", "completed", "cancelled"]
 
@@ -46,6 +49,8 @@ def serialize_part(part: Part) -> dict:
         "name": part.name,
         "unit_price_cents": part.unit_price_cents,
         "stock_qty": part.stock_qty,
+        "reserved_qty": part.reserved_qty,
+        "available_qty": part.stock_qty - part.reserved_qty,
     }
 
 
@@ -57,12 +62,19 @@ def serialize_line(line: OrderPart) -> dict:
         "sku": line.part.sku,
         "name": line.part.name,
         "qty": line.qty,
+        "reserved_qty": line.reserved_qty,
         "unit_price_cents": unit_price,
         "line_total_cents": unit_price * line.qty,
     }
 
 
 def serialize_order(order: WorkOrder, include_parts: bool = True) -> dict:
+    snapshot = (
+        json.loads(order.price_snapshot_json)
+        if order.price_snapshot_json
+        else None
+    )
+    current = clock_now()
     data = {
         "id": order.id,
         "code": order.code,
@@ -75,6 +87,13 @@ def serialize_order(order: WorkOrder, include_parts: bool = True) -> dict:
         "technician": serialize_technician(order.technician),
         "scheduled_at": iso(order.scheduled_at),
         "labor_minutes": order.labor_minutes,
+        "coupon_cents": order.coupon_cents,
+        "coupon_min_subtotal_cents": order.coupon_min_subtotal_cents,
+        "total_cents": order.total_cents,
+        "price_snapshot": snapshot,
+        "sla_hours": sla_hours_for(order.priority),
+        "sla_due_at": iso(order.sla_due_at),
+        "sla_state": sla_state_for(order, current),
         "created_at": iso(order.created_at),
         "updated_at": iso(order.updated_at),
         "completed_at": iso(order.completed_at),
@@ -90,11 +109,9 @@ def parts_cents_for(order: WorkOrder) -> int:
 
 
 def quote_for(order: WorkOrder) -> dict:
-    """v1 计价：备件按当前目录价，工时统一 50.00 元。"""
-    parts_cents = parts_cents_for(order)
-    labor_cents = LABOR_FLAT_CENTS
-    return {
-        "parts_cents": parts_cents,
-        "labor_cents": labor_cents,
-        "total_cents": parts_cents + labor_cents,
-    }
+    """v2 计价；已完成工单返回锁定快照。"""
+    return quote_payload(order)
+
+
+def preview_quote(order: WorkOrder) -> dict:
+    return compute_quote(order, locked=True)
