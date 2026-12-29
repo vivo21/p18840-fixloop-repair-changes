@@ -109,7 +109,8 @@ def git_commit(path: Path) -> str:
 
 
 def run_one(worktree: Path, args, node: str, npm: list[str], python: str, env: dict, result: dict) -> None:
-    web = worktree / "web"
+    workspace_dir = worktree / "workspace"
+    web = workspace_dir / "web"
     verifier_tests_dir = web / ".verifier-tests"
     node_modules = web / "node_modules"
 
@@ -128,7 +129,10 @@ def run_one(worktree: Path, args, node: str, npm: list[str], python: str, env: d
 
     if not args.skip_public:
         result["checks"]["public_backend"] = run_command(
-            [python, "-m", "pytest", "-q", "backend/tests"], cwd=worktree, env=env, timeout=300
+            [python, "-m", "pytest", "-q", "backend/tests"],
+            cwd=workspace_dir,
+            env=env,
+            timeout=300,
         )
         result["checks"]["public_backend"]["summary"] = count_pytest(
             result["checks"]["public_backend"]["stdout"]
