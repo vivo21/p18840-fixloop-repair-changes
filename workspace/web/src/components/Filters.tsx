@@ -4,10 +4,12 @@ interface FiltersProps {
   searchInput: string;
   status: OrderStatus | "";
   priority: string;
+  slaState: string;
   onSearchInputChange: (value: string) => void;
   onSearchSubmit: () => void;
   onStatusChange: (value: OrderStatus | "") => void;
   onPriorityChange: (value: string) => void;
+  onSlaChange: (value: string) => void;
   onReset: () => void;
 }
 
@@ -15,10 +17,12 @@ export default function Filters({
   searchInput,
   status,
   priority,
+  slaState,
   onSearchInputChange,
   onSearchSubmit,
   onStatusChange,
   onPriorityChange,
+  onSlaChange,
   onReset,
 }: FiltersProps) {
   return (
@@ -71,6 +75,21 @@ export default function Filters({
           <option value="1">紧急</option>
           <option value="2">普通</option>
           <option value="3">低</option>
+        </select>
+      </div>
+      <div className="filter-field">
+        <label htmlFor="sla-filter">响应时限</label>
+        <select
+          id="sla-filter"
+          data-testid="sla-filter"
+          value={slaState}
+          onChange={(event) => onSlaChange(event.target.value)}
+        >
+          <option value="">全部</option>
+          <option value="on_track">正常</option>
+          <option value="breached">已超时</option>
+          <option value="met">已达成</option>
+          <option value="cancelled">已取消</option>
         </select>
       </div>
       <div className="filter-actions">

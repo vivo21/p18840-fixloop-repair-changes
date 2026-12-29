@@ -67,7 +67,7 @@ def test_list_ordering_and_pages_have_no_duplicates(client):
     assert ids[:5] == [15, 1, 2, 4, 3]
 
 
-def test_order_detail_has_parts_and_v1_quote(client):
+def test_order_detail_has_parts_and_quote(client):
     detail = client.get("/api/orders/7").json()
     assert detail["code"] == "WO-1007"
     assert detail["customer"] == {"id": 2, "name": "李承泽", "member_tier": "silver"}
@@ -77,7 +77,11 @@ def test_order_detail_has_parts_and_v1_quote(client):
         ("FAN-007", 1),
     ]
     quote = client.get("/api/orders/7/quote").json()
-    assert quote == {"parts_cents": 42700, "labor_cents": 5000, "total_cents": 47700}
+    assert quote["parts_cents"] == 42700
+    assert quote["labor_cents"] == 15900
+    assert quote["member_discount_cents"] == 795
+    assert quote["total_cents"] == 57805
+    assert quote["locked"] is False
 
 
 def test_create_order_validation_and_assignment(client):
@@ -151,9 +155,14 @@ def test_status_machine_and_terminal_state(client):
     assert started.status_code == 200
     version = started.json()["version"]
 
+    labor = client.patch("/api/orders/1", json={"version": version, "labor_minutes": 15})
+    assert labor.status_code == 200
+    version = labor.json()["version"]
+
     completed = client.patch("/api/orders/1", json={"version": version, "status": "completed"})
     assert completed.status_code == 200
     assert completed.json()["completed_at"] is not None
+    assert completed.json()["total_cents"] is not None
     version = completed.json()["version"]
 
     terminal = client.patch("/api/orders/1", json={"version": version, "title": "改不了"})
@@ -161,29 +170,63 @@ def test_status_machine_and_terminal_state(client):
     assert terminal.json()["detail"] == "terminal_state"
 
 
-def test_old_rule_quote_uses_flat_labor(client):
+def test_old_rule_quote_uses_technician_level(client):
     quote = client.get("/api/orders/5/quote").json()
-    assert quote["labor_cents"] == 5000
+    assert quote["labor_cents"] == 3750
+    assert quote["labor_rate_cents"] == 125
+    assert quote["member_discount_cents"] == 188
     assert quote["parts_cents"] == 0
-    assert quote["total_cents"] == 5000
+    assert quote["total_cents"] == 3562
 
 
-def test_old_rule_parts_add_decrements_stock(client):
-    added = client.post("/api/orders/1/parts", json={"part_id": 8, "qty": 2})
+def test_old_rule_parts_add_reserves_stock(client):
+    added = client.post(
+        "/api/orders/1/parts",
+        json={"part_id": 8, "qty": 2},
+        headers={"Idempotency-Key": "public-reserve-1"},
+    )
     assert added.status_code == 201
     lines = {line["part_id"]: line for line in added.json()["parts"]}
     assert lines[8]["qty"] == 2
+    assert lines[8]["reserved_qty"] == 2
 
     parts = {item["id"]: item for item in client.get("/api/parts").json()["items"]}
-    assert parts[8]["stock_qty"] == 8
+    assert parts[8]["stock_qty"] == 10
+    assert parts[8]["reserved_qty"] == 2
+    assert parts[8]["available_qty"] == 8
 
-    insufficient = client.post("/api/orders/1/parts", json={"part_id": 7, "qty": 3})
+    missing_key = client.post("/api/orders/1/parts", json={"part_id": 7, "qty": 2})
+    assert missing_key.status_code == 422
+
+    replay = client.post(
+        "/api/orders/1/parts",
+        json={"part_id": 8, "qty": 2},
+        headers={"Idempotency-Key": "public-reserve-1"},
+    )
+    assert replay.status_code == 201
+    assert replay.json() == added.json()
+    parts = {item["id"]: item for item in client.get("/api/parts").json()["items"]}
+    assert parts[8]["reserved_qty"] == 2
+
+    insufficient = client.post(
+        "/api/orders/1/parts",
+        json={"part_id": 7, "qty": 3},
+        headers={"Idempotency-Key": "public-reserve-2"},
+    )
     assert insufficient.status_code == 409
     assert insufficient.json()["detail"] == "insufficient_stock"
 
-    closed = client.post("/api/orders/13/parts", json={"part_id": 1, "qty": 1})
+    closed = client.post(
+        "/api/orders/13/parts",
+        json={"part_id": 1, "qty": 1},
+        headers={"Idempotency-Key": "public-reserve-3"},
+    )
     assert closed.status_code == 409
     assert closed.json()["detail"] == "order_closed"
 
-    invalid = client.post("/api/orders/1/parts", json={"part_id": 8, "qty": 0})
+    invalid = client.post(
+        "/api/orders/1/parts",
+        json={"part_id": 8, "qty": 0},
+        headers={"Idempotency-Key": "public-reserve-4"},
+    )
     assert invalid.status_code == 422
