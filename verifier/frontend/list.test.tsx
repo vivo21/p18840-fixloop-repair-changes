@@ -171,4 +171,53 @@ describe("T4 list", () => {
     expect(screen.getByText("WO-3003")).toBeInTheDocument();
     expect(screen.queryByText("WO-2002")).not.toBeInTheDocument();
   });
+
+  it("shows the loading state while the list request is pending", async () => {
+    const pending = deferred<MockReply>();
+    installFetch((call) => {
+      if (call.url.includes("/api/orders")) return pending.promise;
+      return { status: 404, body: {} };
+    });
+    render(<App />);
+    expect(screen.getByTestId("loading-state")).toHaveTextContent(
+      "正在加载工单",
+    );
+    await act(async () => {
+      pending.resolve({ body: pageFixture() });
+    });
+    await waitFor(() => expect(screen.getByText("WO-1007")).toBeInTheDocument());
+    expect(screen.queryByTestId("loading-state")).not.toBeInTheDocument();
+  });
+
+  it("shows the Chinese error state when the list request fails", async () => {
+    installFetch(() => ({ status: 500, body: { detail: "request_failed" } }));
+    render(<App />);
+    expect(await screen.findByTestId("error-state")).toHaveTextContent(
+      "加载失败，请稍后重试",
+    );
+  });
+
+  it("shows the empty state when no order matches", async () => {
+    installFetch(() => ({
+      body: pageFixture({
+        items: [],
+        total: 0,
+        total_pages: 0,
+        summary: {
+          total: 0,
+          by_status: {
+            open: 0,
+            assigned: 0,
+            in_progress: 0,
+            completed: 0,
+            cancelled: 0,
+          },
+        },
+      }),
+    }));
+    render(<App />);
+    expect(await screen.findByTestId("empty-state")).toHaveTextContent(
+      "没有符合条件的工单",
+    );
+  });
 });

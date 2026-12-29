@@ -157,4 +157,39 @@ describe("T4 drawer", () => {
     expect(screen.getByTestId("detail-drawer")).toBeInTheDocument();
     expect(screen.queryByTestId("toast")).not.toBeInTheDocument();
   });
+
+  it("maps idempotency, closed-order and unknown add-part errors to Chinese", async () => {
+    const user = userEvent.setup();
+    const responses: Array<{ status: number; body: { detail: string } }> = [
+      { status: 409, body: { detail: "idempotency_key_reused" } },
+      { status: 409, body: { detail: "order_closed" } },
+      { status: 409, body: { detail: "unexpected_code" } },
+    ];
+    let postCount = 0;
+    installFetch((call) => {
+      if (call.method === "POST" && call.url.includes("/api/orders/7/parts")) {
+        const response = responses[Math.min(postCount, responses.length - 1)];
+        postCount += 1;
+        return response;
+      }
+      return defaultHandler(call);
+    });
+    await openFirstOrder(user);
+    const submit = screen.getByTestId("add-part-submit");
+    const expected = [
+      "本次提交已失效，请重试",
+      "工单已结束，无法添加备件",
+      "操作失败，请稍后重试",
+    ];
+    for (const message of expected) {
+      await waitFor(() => expect(submit).not.toBeDisabled());
+      await user.click(submit);
+      await waitFor(() =>
+        expect(screen.getByTestId("parts-error")).toHaveTextContent(message),
+      );
+      expect(screen.getByTestId("detail-drawer")).toBeInTheDocument();
+      expect(screen.queryByTestId("toast")).not.toBeInTheDocument();
+    }
+    expect(postCount).toBe(3);
+  });
 });

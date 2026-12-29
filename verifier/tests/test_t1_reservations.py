@@ -1,6 +1,7 @@
 """T1 备件预占、幂等与并发安全。"""
 from __future__ import annotations
 
+import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -357,3 +358,49 @@ def test_t1_legacy_seed_lines_are_not_reserved(client):
     for order_id in (7, 10, 11, 13):
         for line in client.get(f"/api/orders/{order_id}").json()["parts"]:
             assert line.get("reserved_qty") == 0
+
+
+def test_t1_concurrent_same_key_replays_once(harness_factory):
+    """同键同负载 5 线程并发重试：全部 201、响应等价、只预占一次。"""
+    harness = harness_factory(seed=True, name="same-key-concurrent")
+    workers = 5
+    barrier = threading.Barrier(workers)
+    payload = {"part_id": 8, "qty": 2}
+    headers = {"Idempotency-Key": "same-key-concurrent"}
+
+    def reserve(_index: int):
+        barrier.wait()
+        with harness.client() as local_client:
+            response = local_client.post(
+                "/api/orders/1/parts", json=payload, headers=headers
+            )
+            return (
+                response.status_code,
+                response.headers.get("content-type", ""),
+                response.text,
+            )
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(reserve, range(workers)))
+
+    assert [status for status, _ctype, _text in results] == [201] * workers, results
+    assert all(ctype.startswith("application/json") for _s, ctype, _t in results)
+    bodies = [json.loads(text) for _s, _ctype, text in results]
+    assert all(body == bodies[0] for body in bodies)
+
+    with harness.client() as local_client:
+        part = parts_map(local_client)[8]
+        assert part["reserved_qty"] == 2
+        assert part["available_qty"] == 8
+        order = local_client.get("/api/orders/1").json()
+        line = line_for(order, 8)
+        assert line["qty"] == 2
+        assert line["reserved_qty"] == 2
+        assert order["version"] == 1
+        replay = local_client.post(
+            "/api/orders/1/parts", json=payload, headers=headers
+        )
+        assert replay.status_code == 201
+        assert replay.json() == bodies[0]
+
+    assert harness.scalar("SELECT COUNT(*) FROM idempotency_keys") == 1
