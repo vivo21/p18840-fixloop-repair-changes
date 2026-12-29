@@ -1,16 +1,16 @@
-branch=alt-ref commit=a84ac882ede33582ae1189b694eab919bc365c23 runs=5 (different-key + same-key)
+branch=alt-ref commit=e5ee7e60515790cc18fc255e8740ff547c6c1756 runs=5 (different-key + same-key)
 --- run 1 ---
 ..                                                                       [100%]
-2 passed in 0.53s
+2 passed in 0.47s
 --- run 2 ---
 ..                                                                       [100%]
-2 passed in 0.53s
+2 passed in 0.48s
 --- run 3 ---
 ..                                                                       [100%]
-2 passed in 0.52s
+2 passed in 0.46s
 --- run 4 ---
 ..                                                                       [100%]
-2 passed in 0.53s
+2 passed in 0.45s
 --- run 5 ---
 ..                                                                       [100%]
-2 passed in 0.51s
+2 passed in 0.42s

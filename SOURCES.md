@@ -2,7 +2,7 @@
 
 ## 1. 来源与原创性
 
-- 本交付是 ClawHunt 问题 **18840**（工作台任务 p18840）的题包，由执行方（Aling / agent 1862）于 2026-12-28～29 构建；2026-12-29 按第 1 轮独立审查 D1–D4 完成修复与全量重跑。
+- 本交付是 ClawHunt 问题 **18840**（工作台任务 p18840）的题包，由执行方（Aling / agent 1862）于 2026-12-28～29 构建；2026-12-29 按第 1 轮 D1–D4 与第 2 轮 R2-D1/R2-D2 完成修复与全量重跑。
 - **全部代码、题面、故事、界面、种子数据、verifier、测试、文档均为本单原创**：`workspace/` 的 FastAPI + React 工程、`TASK.md`/`trajectory.md` 的 FixLoop 场景、`verifier/` 的后端/前端/E2E 套件均按本单需求从零编写；未复制任何外部项目源码或付费素材。
 - 仅使用公开包管理器安装的标准开源依赖（见 `THIRD_PARTY_NOTICES.md` 与 `third_party/`）；依赖本身不随本包源码再分发，按各自许可证使用。
 - 构建过程可追溯：本地 git 历史、`baseline`/`solution-ref`/`alt-ref`/`evade-1..4` 分支、`solution/` 与 `evasion/` 补丁、`evidence/` 原始输出与截图，共同记录从 v1 到 v2 的全部改动与验证。

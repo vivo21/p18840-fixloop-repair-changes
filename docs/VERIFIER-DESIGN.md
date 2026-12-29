@@ -12,7 +12,7 @@ verifier 只通过客户可观察的契约判分，不导入候选内部业务�
 
 参考解（`solution-ref`）与另一套实现（`alt-ref`）在模块划分、计价库（整数 vs Decimal）、SLA 算法（区间消耗 vs 按天展开）、列表 SLA 过滤（Python vs SQL CASE）、预占原语（`BEGIN IMMEDIATE` vs 条件 UPDATE + 唯一冲突回放）、前端竞态原语（请求序号 vs AbortController）上均不同，二者都被同一份 verifier 判为全过。
 
-## 2. 后端 verifier（42 例）
+## 2. 后端 verifier（43 例）
 
 | 文件 | 用例数 | 覆盖 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ verifier 只通过客户可观察的契约判分，不导入候选内部业务�
 | `verifier/tests/test_t2_pricing.py` | 9 | expert/silver 完整报价、三档工时单价与未指派、会员折扣 half-up 边界（534×5%=27、534×10%=53）、优惠券门槛/封顶/回显、字段校验、PATCH 优惠券、完成快照冻结（改目录价不影响）、活跃/取消实时报价、种子已完成工单快照金值（21346/41332/8050） |
 | `verifier/tests/test_t3_sla.py` | 8 | 优先级 4/8/16 小时、18:00 与下班后起算、周日跳过、节假日桥接（2026-12-31→2027-01-04）、09:00/14:00/15:00 边界、改优先级重算、state 的 on_track/breached/met/cancelled 及相等边界、列表 sla_state 筛选与 summary、节假日端点 10 条 |
 | `verifier/tests/test_t5_migration_compat.py` | 7 | 新库 schema/head/holidays、v1 夹具升级保留旧数据并回填（3 个快照金值、全部 sla_due_at、reserved=0）、升级幂等、空库迁移、seed 只在空库写、v1 回归（列表/搜索/分页/详情/版本冲突/创建/状态机/备件）、错误码 JSON |
-| `verifier/tests/test_t5_patch_validation.py` | 5 | PATCH 6 个不可清空字段显式 null → 422 JSON 且版本/字段不变；24 组非法类型/越界（空/超长/字符串数字/小数/未知枚举）无副作用；version null/小数/字符串/0/-1；可清空字段 `technician_id/scheduled_at` 语义；创建端 null/类型/越界与合法 nullable |
+| `verifier/tests/test_t5_patch_validation.py` | 6 | PATCH 6 个不可清空字段显式 null → 422 JSON 且版本/字段不变；非法类型/越界矩阵（空/超长/字符串数字/小数/未知枚举，含 priority 的 true/false/1.0/2.0/3.0）无副作用；version null/小数/字符串/0/-1；可清空字段 `technician_id/scheduled_at` 语义；创建端 null/类型/越界与合法 nullable；独立 priority 用例覆盖 POST/PATCH 的 True/False/1.0/2.0/3.0 并核对版本、总数与数据库行不变 |
 
 计时与随机性：SLA 相关用例全部通过 `FIXLOOP_NOW` 固定时钟；种子固定；并发用例使用 `threading.Barrier` 同时发起 5 个真实 HTTP 请求：
 - 不同键争抢 stock=2：断言状态码排序 `[201, 201, 409, 409, 409]` 及落库 reserved=2；
@@ -70,7 +70,7 @@ verifier 只通过客户可观察的契约判分，不导入候选内部业务�
 
 - 所有「失败不得有副作用」都同时断言响应状态、业务表行与关联库存/预占/幂等记录。
 - 幂等重放比较完整响应 JSON；同键不同负载/工单必须 409；同键并发全部 201 且只落一次。
-- 显式 null / 字符串数字 / 小数 / 越界均断言 422 JSON 且版本号、字段、数据库不变。
+- 显式 null / 字符串数字 / 小数 / 布尔 / 越界均断言 422 JSON 且版本号、字段、数据库不变；priority 仅接受 JSON 整数 1/2/3。
 - 完成快照用直接改 `parts.unit_price_cents` 的方式证明不是现算。
 - 迁移用独立 v1 夹具与逐列前后比较，不能通过重建空库蒙混。
 - `evade-1..4` 覆盖 T1/T2/T3/T4 四类典型规避，各自只被目标用例拦截，证明用例既有效又不过度耦合实现。

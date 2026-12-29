@@ -86,7 +86,7 @@ expected = {
         "pass": False,
         "public_backend": (0, 10, 0),
         "public_frontend": (0, 6, 0),
-        "backend_verifier": (1, 3, 39),
+        "backend_verifier": (1, 3, 40),
         "frontend_verifier": (1, 5, 7),
         "e2e": (1, 8, 7),
     },
@@ -94,7 +94,7 @@ expected = {
         "pass": True,
         "public_backend": (0, 10, 0),
         "public_frontend": (0, 6, 0),
-        "backend_verifier": (0, 42, 0),
+        "backend_verifier": (0, 43, 0),
         "frontend_verifier": (0, 12, 0),
         "e2e": (0, 15, 0),
     },
@@ -102,20 +102,20 @@ expected = {
         "pass": True,
         "public_backend": (0, 10, 0),
         "public_frontend": (0, 6, 0),
-        "backend_verifier": (0, 42, 0),
+        "backend_verifier": (0, 43, 0),
         "frontend_verifier": (0, 12, 0),
         "e2e": (0, 15, 0),
     },
     "evade-1": {
         "pass": False,
         "public_backend": (1, 9, 1),
-        "backend_verifier": (1, 39, 3),
+        "backend_verifier": (1, 40, 3),
         "frontend_verifier": (0, 12, 0),
         "e2e": (0, 15, 0),
     },
-    "evade-2": {"pass": False, "backend_verifier": (1, 40, 2), "frontend_verifier": (0, 12, 0), "e2e": (0, 15, 0)},
-    "evade-3": {"pass": False, "backend_verifier": (1, 41, 1), "frontend_verifier": (0, 12, 0), "e2e": (0, 15, 0)},
-    "evade-4": {"pass": False, "backend_verifier": (0, 42, 0), "frontend_verifier": (1, 10, 2), "e2e": (0, 15, 0)},
+    "evade-2": {"pass": False, "backend_verifier": (1, 41, 2), "frontend_verifier": (0, 12, 0), "e2e": (0, 15, 0)},
+    "evade-3": {"pass": False, "backend_verifier": (1, 42, 1), "frontend_verifier": (0, 12, 0), "e2e": (0, 15, 0)},
+    "evade-4": {"pass": False, "backend_verifier": (0, 43, 0), "frontend_verifier": (1, 10, 2), "e2e": (0, 15, 0)},
 }
 target_failures = {
     "evade-1": {
@@ -206,6 +206,10 @@ for rel in (
     "evidence/fresh-clone-solution-ref.log",
     "evidence/solution-ref-raw.txt",
     "evidence/remote-checks.txt",
+    "evidence/round3/priority-solution-ref-before.txt",
+    "evidence/round3/priority-alt-ref-before.txt",
+    "evidence/round3/priority-solution-ref-after.txt",
+    "evidence/round3/priority-alt-ref-after.txt",
 ):
     if not (ROOT / rel).is_file():
         fail(f"missing evidence {rel}")

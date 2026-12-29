@@ -1,6 +1,6 @@
-commit=543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28  pass=True  duration_s=67.406
+commit=6e9ec3bf5dfb747305a07e8b50c4ffb4a7a01118  pass=True  duration_s=76.5
 ========================================================================
-[npm_ci] exit_code=0 duration_s=10.187
+[npm_ci] exit_code=0 duration_s=10.094
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe D:\ClawHunt\.workbuddy\npm-cli\package\bin\npm-cli.js ci --no-audit --no-fund
 --- stdout ---
 
@@ -8,7 +8,7 @@ added 186 packages in 10s
 --- stderr ---
 npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 ========================================================================
-[public_backend] exit_code=0 duration_s=3.359
+[public_backend] exit_code=0 duration_s=3.312
 $ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q backend/tests
 --- stdout ---
 ..........                                                               [100%]
@@ -22,34 +22,34 @@ backend/tests/test_public_api.py: 10 warnings
     util.warn_deprecated(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-10 passed, 11 warnings in 1.63s
+10 passed, 11 warnings in 1.71s
 --- stderr ---
 
 ========================================================================
-[public_frontend] exit_code=0 duration_s=2.844
+[public_frontend] exit_code=0 duration_s=2.938
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vitest/vitest.mjs run
 --- stdout ---
 
- RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-hwh7e5sb/workspace/web
 
- ✓ src/test/App.test.tsx (6 tests) 892ms
+ ✓ src/test/App.test.tsx (6 tests) 943ms
    ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 356ms
 
  Test Files  1 passed (1)
       Tests  6 passed (6)
-   Start at  13:14:20
-   Duration  2.30s (transform 189ms, setup 141ms, collect 389ms, tests 892ms, environment 560ms, prepare 99ms)
+   Start at  13:53:30
+   Duration  2.39s (transform 184ms, setup 145ms, collect 442ms, tests 943ms, environment 502ms, prepare 120ms)
 --- stderr ---
 
 ========================================================================
-[typecheck] exit_code=0 duration_s=1.422
+[typecheck] exit_code=0 duration_s=1.781
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/typescript/bin/tsc --noEmit
 --- stdout ---
 
 --- stderr ---
 
 ========================================================================
-[web_build] exit_code=0 duration_s=0.953
+[web_build] exit_code=0 duration_s=1.094
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vite/bin/vite.js build
 --- stdout ---
 vite v5.4.14 building for production...
@@ -60,41 +60,40 @@ computing gzip size...
 dist/index.html                   0.40 kB │ gzip:  0.30 kB
 dist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB
 dist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB
-✓ built in 518ms
+✓ built in 619ms
 --- stderr ---
 
 ========================================================================
-[backend_verifier] exit_code=0 duration_s=11.172
+[backend_verifier] exit_code=0 duration_s=14.328
 $ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q verifier/tests -p no:cacheprovider
 --- stdout ---
-..........................................                               [100%]
-42 passed in 9.57s
+...........................................                              [100%]
+43 passed in 12.43s
 --- stderr ---
 
 ========================================================================
-[frontend_verifier] exit_code=0 duration_s=3.047
+[frontend_verifier] exit_code=0 duration_s=3.687
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts
 --- stdout ---
 
- RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web/.verifier-tests
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-hwh7e5sb/workspace/web/.verifier-tests
 
- ✓ list.test.tsx (6 tests) 907ms
-   ✓ T4 list > sends sla_state and keeps filters across pages 382ms
+ ✓ list.test.tsx (6 tests) 956ms
+   ✓ T4 list > sends sla_state and keeps filters across pages 401ms
    ✓ T4 list > ignores stale list responses 405ms
- ✓ drawer.test.tsx (6 tests) 1164ms
-   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 309ms
+ ✓ drawer.test.tsx (6 tests) 1176ms
 
  Test Files  2 passed (2)
       Tests  12 passed (12)
-   Start at  13:14:37
-   Duration  2.54s (transform 152ms, setup 276ms, collect 741ms, tests 2.07s, environment 1.10s, prepare 209ms)
+   Start at  13:53:50
+   Duration  3.05s (transform 191ms, setup 378ms, collect 929ms, tests 2.13s, environment 1.49s, prepare 304ms)
 --- stderr ---
 
 ========================================================================
-[e2e] exit_code=0 duration_s=33.453
+[e2e] exit_code=0 duration_s=38.141
 $ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q verifier/e2e -p no:cacheprovider
 --- stdout ---
 ...............                                                          [100%]
-15 passed in 32.04s
+15 passed in 36.37s
 --- stderr ---
 

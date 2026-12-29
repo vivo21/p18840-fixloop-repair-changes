@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T05:13:30.515264+00:00",
-  "base_url": "http://127.0.0.1:65112",
+  "generated_at": "2026-12-29T06:07:08.472258+00:00",
+  "base_url": "http://127.0.0.1:64915",
   "viewport": {
     "width": 1440,
     "height": 900
@@ -43,8 +43,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 329194,
-      "sha256": "7bd1b93967ceaaf105f8c085b5a01b2ff671a5b1d13e7841c3d14668c3eb938a"
+      "bytes": 329210,
+      "sha256": "da681bdc7b3b5830c0365c099852938bdd82389762bf823ed7dac4615491b874"
     },
     {
       "file": "03-dashboard-sla-page2.png",
@@ -63,8 +63,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 296959,
-      "sha256": "4cc0dd70fef1236c864ae95990be29e11da3b6be8ad1105ee3408e319cb519ac"
+      "bytes": 296958,
+      "sha256": "ebb144206d6f747bf67c61d1ae1acada0c6cf775ffe71b53b20ba1c9b04724fc"
     },
     {
       "file": "04-prev-page-return.png",
@@ -202,8 +202,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 164119,
-      "sha256": "c9801b062bc4289df3d7c287b21f8172313c1df3b5623bfa7612db66d08c7503"
+      "bytes": 163386,
+      "sha256": "3c6498800de5815abab3d082324a2ce4178c2c57eec27dd77574347bc842e08b"
     },
     {
       "file": "12-order-drawer-quote.png",
@@ -221,8 +221,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 141254,
-      "sha256": "3b9b153267634f3a752fd851e7f8efc212630ca2cd459cdb25d542a78f468d72"
+      "bytes": 141257,
+      "sha256": "7347dec4caa56c3555ea8fb494d655f6e9542e5d3688a4d37416ebf92f3e980b"
     },
     {
       "file": "13-order-part-added.png",
@@ -240,8 +240,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 146818,
-      "sha256": "c252fa441a322b402c8606bd762c5e46cda10f8d7aa0116615ab60f5ae67b40e"
+      "bytes": 146801,
+      "sha256": "b6e95b90b68bd5b5cffb6cfa12f9377c46ad67386145652f343578b5ab06ab5b"
     },
     {
       "file": "14-insufficient-stock.png",
@@ -308,8 +308,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 179604,
-      "sha256": "5c5139af6b29270c57a2f2d94e331e9d420d4ce19fc2ba3ba7ff6b0e1f84036b"
+      "bytes": 179610,
+      "sha256": "4e781ecc33d2ed5a6f61fb339876c7f68f75a9013c04347d5f95c89977127de8"
     },
     {
       "file": "18-start-success.png",
@@ -325,8 +325,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 179286,
-      "sha256": "4d07cbaebc78417a9168bfeb4d76b056e971d181e63a5f314aa9c17b12d64ee8"
+      "bytes": 179264,
+      "sha256": "39c49f24a0a13984604a91d15e1cd144bbd879d5b025248f260485c9ad8df54d"
     },
     {
       "file": "19-cancel-success.png",
@@ -342,8 +342,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 179722,
-      "sha256": "bde0df255b459b77c714352828fc51f21597977f7ea7e26b1fb8cb87b42a1ad3"
+      "bytes": 179698,
+      "sha256": "bc105e8785cb079b7d5004a9de8b8227754176846dc06aefca60c51b7d02b8c2"
     },
     {
       "file": "20-version-conflict.png",
@@ -365,7 +365,6 @@
       "file": "21-complete-locked-quote.png",
       "caption": "详情抽屉（滚动到底部）：WO-1009 点击「完成维修」后重新打开，quote-locked 显示「价格已锁定」，合计仍为 ¥226.00；DOM 同时断言状态为已完成。",
       "assertions": [
-        "toast=工单已更新",
         "detail-status=已完成",
         "quote-locked=价格已锁定",
         "quote-total=¥226.00"
@@ -441,8 +440,8 @@
       },
       "width": 1440,
       "height": 900,
-      "bytes": 111883,
-      "sha256": "4615a0d4ad7f38515bf9233c848831b170f0c05aceceec5c9232c90f092d19b6"
+      "bytes": 111886,
+      "sha256": "32745f360d2469b042aa3091614b1936944a8ebb10dd2628693939abf19ce95f"
     }
   ],
   "unique_sha256": 25,

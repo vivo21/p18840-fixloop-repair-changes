@@ -1,6 +1,6 @@
-# 执行方自查报告（八道闸门）· p18840（第 2 轮）
+# 执行方自查报告（八道闸门）· p18840（第 3 轮）
 
-**状态：第 1 轮独立审查 D1–D4 已修复，已从 P4/P5 重跑测试与证据，冻结待第 2 轮独立审查，未向平台提交 solution（R1）。**
+**状态：第 1 轮 D1–D4 与第 2 轮 R2-D1/R2-D2 已修复，已从 P4/P5 重跑测试与证据，冻结待第 3 轮独立审查，未向平台提交 solution（R1）。**
 受审 commit：本地 `main` / 公开 `review-p18840`（完整 SHA 见 `delivery.json` 的 `commit_sha`）。
 
 ## 0. 任务事实（2026-12-29 读取 `GET /api/v1/problems/18840`）
@@ -11,7 +11,7 @@
 - `max_rework_rounds=3`，`rework_count=0`，`delivery_channel=platform_only`，`delivery_workspace_status=none`，`repo_visibility=public`，`repo_access_method=none`。
 - `acceptance_criteria` 五条（原文见 `docs/AC-MAPPING.md §1`），`assigned_to_me=true`。
 
-## 第 1 轮缺陷处置（执行方记录：缺陷 → 修改 → 测试证据）
+## 独立审查缺陷处置（执行方记录：缺陷 → 修改 → 测试证据）
 
 | 审查缺陷 | 处置 | 修改文件/提交 | 测试与证据 |
 | --- | --- | --- | --- |
@@ -19,12 +19,14 @@
 | D2 high：PATCH 显式 null 出现 500/200 | `OrderUpdate` 对 6 个不可清空字段显式 null 返回 JSON 422；整数字段/字符串字段改严格类型；保留 `technician_id/scheduled_at` 清空 | solution-ref / alt-ref `workspace/backend/fixloop/schemas.py`（提交 `543a2695…` / `a84ac882…`）；`verifier/tests/test_t5_patch_validation.py` | 修复前 title/priority/labor_minutes 500 text/plain、status/coupon 200 且 version 1→2；修复后 6 字段均 422 application/json、`version=1->1`（`evidence/round2/repro-*-before.txt` 与 `repro-*.txt`）；5 条新校验用例通过 |
 | D3 medium：截图/E2E 覆盖不足 | 截图 8→25，E2E 6→15，前端 8→12；覆盖状态/优先级/SLA/重置/上一页、空/加载/错误、详情开合/加载/错误、添加失败/幂等/未知错误、派单/开始/取消/完成/版本冲突；截图前等待动画、非成功 toast 截图断言无残留 | `verifier/capture_screenshots.py`、`verifier/e2e/test_ui_e2e.py`、`verifier/e2e/helpers.py`、`verifier/frontend/list.test.tsx`、`verifier/frontend/drawer.test.tsx`（baseline 提交 `d0bc545…`） | 25 张截图 sha256 互不相同、`page_errors=[]`（`evidence/screenshots/manifest.json`）；E2E 15/15、前端 verifier 12/12 于 solution-ref/alt-ref 通过 |
 | D4 low：Node 清单漏 4 个多版本 | 递归扫描 node_modules，按 `name@version` 去重重建；文档同步 | `third_party/node_packages.json`、`SOURCES.md`、`THIRD_PARTY_NOTICES.md`、`third_party/README.md` | 186 个 `name@version`、182 个唯一包名；多版本 ansi-styles/dom-accessibility-api/lru-cache/rrweb-cssom 均列出；Python 32 条不变 |
+| R2-D1 medium：priority 接受 1.0/true | `OrderCreate`/`OrderUpdate` 增加 mode=before 严格整数校验，仅接受 JSON 整数 1/2/3；拒绝 bool/float/字符串；POST 不落库、PATCH 不递增 version | solution-ref/alt-ref `workspace/backend/fixloop/schemas.py`（提交 `6e9ec3bf…` / `e5ee7e60…`）；`verifier/tests/test_t5_patch_validation.py` | 修复前 POST 1.0/2.0/True→201、PATCH→200 version 1→2；修复后 6 个值（True/False/1.0/2.0/3.0）均 422 JSON、total 16→16、version 1→1、priority 不变（`evidence/round3/priority-*-before.txt` 与 `priority-*-after.txt`）；后端 verifier 43/43 |
+| R2-D2 low：21 号截图 manifest 含不存在的 toast 断言 | 从 21 号 assertions 移除 `toast=工单已更新`，重出 25 张截图与 manifest | `verifier/capture_screenshots.py`（baseline 提交 `1a596b5…`） | 25 张 sha256 互异、`page_errors=[]`、21 号 assertions 仅保留已完成/已锁定/¥226.00；画面无 toast 与断言一致（`evidence/screenshots/manifest.json`） |
 
 审查结论原文保留在任务交接目录的 `review.json`/`review.md`，执行方未修改审查报告。
 
 ## 4.1 内容与规格
 
-- [x] **AC 与 T1–T5 逐条有测试**：`docs/AC-MAPPING.md §3`；后端 42 条（T1 13 / T2 9 / T3 8 / T5 迁移 7 / T5 校验 5）、前端 12 条、E2E 15 条。
+- [x] **AC 与 T1–T5 逐条有测试**：`docs/AC-MAPPING.md §3`；后端 43 条（T1 13 / T2 9 / T3 8 / T5 迁移 7 / T5 校验 6）、前端 12 条、E2E 15 条。
 - [x] **规格名词有定义**：`TASK.md §2` v1 字段/状态机/错误码；`§3` 预占/幂等（含同键并发）、`subtotal_cents`、会员/优惠券、显式 null 拒绝与严格类型、`sla_hours/sla_due_at/sla_state`、营业日历；`§4` 判分方式。
 - [x] **边界覆盖**：空/非法输入（qty 0/100/1.5、未知 id、停用师傅、无时区时间）、终态、版本冲突、失败无副作用、幂等重放/冲突/失败不占键、**同键并发 5 线程**、**不同键并发不超卖**、完成/取消释放预占、金额 half-up 边界、优惠券门槛/封顶/未达门槛、SLA 09:00/14:00/15:00/18:00/下班后/周日/节假日跨年、翻页/搜索/SLA 筛选、竞态/连点、**显式 null/字符串数字/小数/越界 × 6 字段 + 可清空字段语义**、v1 夹具迁移逐列一致与幂等。
 - [x] **数据虚构**：种子 5 客户/4 师傅/8 备件/16 工单、迁移夹具、截图均化名与自拟编号（`SOURCES.md §2`）；无真实生产数据/有效凭证/隐私。
@@ -46,7 +48,7 @@
 
 ## 4.4 测试有效性（反向验证）
 
-- [x] **旧实现塞回新测试必须失败**：`baseline` 后端 verifier `3 passed, 39 failed`、前端 `5 passed, 7 failed`、E2E `8 passed, 7 failed`（`evidence/runs/baseline.json`）；基线公开测试 10+6 全过、构建 exit 0。
+- [x] **旧实现塞回新测试必须失败**：`baseline` 后端 verifier `3 passed, 40 failed`、前端 `5 passed, 7 failed`、E2E `8 passed, 7 failed`（`evidence/runs/baseline.json`）；基线公开测试 10+6 全过、构建 exit 0。
 - [x] **至少一份人工核过字面期望值**：报价金值（10→21346、11→41332、12→8050；senior 3 分钟 gold→481/silver→507；coupon 门槛/封顶）与 SLA 边界日期按题面公式人工推导写死；D2 断言 422 JSON + 版本/数据库不变。
 - [x] **测试与实现不共享错误假设**：verifier 直连 SQLite、独立 v1 夹具、两套不同实现；D1 修复前 alt-ref 复现失败、修复后通过；D2 修复前 500/200、修复后 422。
 - [x] **规避拦截**：`evade-1..4` 各自只挂目标用例（evade-1 现挂 3 条，含同键并发）。
@@ -57,14 +59,14 @@
 - 独立 oracle：直接 SQLite 表行（`parts.reserved_qty`、`order_parts.reserved_qty`、`work_orders.total_cents/price_snapshot_json/sla_due_at`、`idempotency_keys`、`holidays`）与手工金值；不依赖候选响应自证。
 - 迁移：真实 v1 旧库夹具 + 真实 Alembic CLI；旧列逐列前后比较（`evidence/migration-*.txt`，均 7 passed）。
 - 真实浏览器：真实构建产物 + 真实 uvicorn + Edge E2E 15 例；25 张真实像素截图；受控网络状态用 Playwright 路由实现并标注。
-- 旧实现 vs 新实现差异：后端 39 项、前端 7 项、E2E 7 项从失败到通过。
+- 旧实现 vs 新实现差异：后端 40 项、前端 7 项、E2E 7 项从失败到通过。
 
 ## 4.6 仓库与可访问性
 
 - `git status` 在最终提交后应为干净（临时缓存与依赖目录均 `.gitignore`；证据已纳入提交）。
 - 远程 HEAD 与本地一致：`baseline`、`solution-ref`、`alt-ref`、`evade-1..4` 已推送公开仓库；`review-p18840` 为受审分支；交付仓库 `main` 未推送（冻结要求）。
 - 匿名可访问性：匿名 codeload 对 review/solution-ref/baseline 均 200，raw 与 API 检查见 `evidence/remote-checks.txt`；`scripts/linkcheck.py` 对最终 `delivery.json` 的门禁结果记录在任务交接 `selfcheck.md`。
-- 全新空目录克隆 solution-ref 后全量运行：见 `EVIDENCE.md §10`（新提交 `543a2695…`，公开 10+6、后端 42、前端 12、E2E 15 全过）。
+- 全新空目录克隆 solution-ref 后全量运行：见 `EVIDENCE.md §10`（新提交 `6e9ec3bf…`，公开 10+6、后端 43、前端 12、E2E 15 全过）。
 - 无网盘/登录/提取码/localhost 依赖；截图、日志、脚本全部入库；正文附件都指向 GitHub blob 固定 SHA。
 
 ## 4.7 自述一致性
@@ -93,16 +95,16 @@
 
 ## 阻塞情况
 
-无技术阻塞。按 R1 冻结：等待工作台第 2 轮独立审查与放行，不自行提交 solution；未创建 `blocker.md`。
+无技术阻塞。按 R1 冻结：等待工作台第 3 轮独立审查与放行，不自行提交 solution；未创建 `blocker.md`。
 
 ---
 
-## 附录：solution-ref 原始输出全文（第 2 轮）
+## 附录：solution-ref 原始输出全文（第 3 轮）
 
 ```text
-commit=543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28  pass=True  duration_s=67.406
+commit=6e9ec3bf5dfb747305a07e8b50c4ffb4a7a01118  pass=True  duration_s=76.5
 ========================================================================
-[npm_ci] exit_code=0 duration_s=10.187
+[npm_ci] exit_code=0 duration_s=10.094
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe D:\ClawHunt\.workbuddy\npm-cli\package\bin\npm-cli.js ci --no-audit --no-fund
 --- stdout ---
 
@@ -110,7 +112,7 @@ added 186 packages in 10s
 --- stderr ---
 npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
 ========================================================================
-[public_backend] exit_code=0 duration_s=3.359
+[public_backend] exit_code=0 duration_s=3.312
 $ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q backend/tests
 --- stdout ---
 ..........                                                               [100%]
@@ -124,34 +126,34 @@ backend/tests/test_public_api.py: 10 warnings
     util.warn_deprecated(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-10 passed, 11 warnings in 1.63s
+10 passed, 11 warnings in 1.71s
 --- stderr ---
 
 ========================================================================
-[public_frontend] exit_code=0 duration_s=2.844
+[public_frontend] exit_code=0 duration_s=2.938
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vitest/vitest.mjs run
 --- stdout ---
 
- RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-hwh7e5sb/workspace/web
 
- ✓ src/test/App.test.tsx (6 tests) 892ms
+ ✓ src/test/App.test.tsx (6 tests) 943ms
    ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 356ms
 
  Test Files  1 passed (1)
       Tests  6 passed (6)
-   Start at  13:14:20
-   Duration  2.30s (transform 189ms, setup 141ms, collect 389ms, tests 892ms, environment 560ms, prepare 99ms)
+   Start at  13:53:30
+   Duration  2.39s (transform 184ms, setup 145ms, collect 442ms, tests 943ms, environment 502ms, prepare 120ms)
 --- stderr ---
 
 ========================================================================
-[typecheck] exit_code=0 duration_s=1.422
+[typecheck] exit_code=0 duration_s=1.781
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/typescript/bin/tsc --noEmit
 --- stdout ---
 
 --- stderr ---
 
 ========================================================================
-[web_build] exit_code=0 duration_s=0.953
+[web_build] exit_code=0 duration_s=1.094
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vite/bin/vite.js build
 --- stdout ---
 vite v5.4.14 building for production...
@@ -162,42 +164,40 @@ computing gzip size...
 dist/index.html                   0.40 kB │ gzip:  0.30 kB
 dist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB
 dist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB
-✓ built in 518ms
+✓ built in 619ms
 --- stderr ---
 
 ========================================================================
-[backend_verifier] exit_code=0 duration_s=11.172
+[backend_verifier] exit_code=0 duration_s=14.328
 $ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q verifier/tests -p no:cacheprovider
 --- stdout ---
-..........................................                               [100%]
-42 passed in 9.57s
+...........................................                              [100%]
+43 passed in 12.43s
 --- stderr ---
 
 ========================================================================
-[frontend_verifier] exit_code=0 duration_s=3.047
+[frontend_verifier] exit_code=0 duration_s=3.687
 $ D:\Software\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts
 --- stdout ---
 
- RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-3a7wmwch/workspace/web/.verifier-tests
+ RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-solution-ref-hwh7e5sb/workspace/web/.verifier-tests
 
- ✓ list.test.tsx (6 tests) 907ms
-   ✓ T4 list > sends sla_state and keeps filters across pages 382ms
+ ✓ list.test.tsx (6 tests) 956ms
+   ✓ T4 list > sends sla_state and keeps filters across pages 401ms
    ✓ T4 list > ignores stale list responses 405ms
- ✓ drawer.test.tsx (6 tests) 1164ms
-   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 309ms
+ ✓ drawer.test.tsx (6 tests) 1176ms
 
  Test Files  2 passed (2)
       Tests  12 passed (12)
-   Start at  13:14:37
-   Duration  2.54s (transform 152ms, setup 276ms, collect 741ms, tests 2.07s, environment 1.10s, prepare 209ms)
+   Start at  13:53:50
+   Duration  3.05s (transform 191ms, setup 378ms, collect 929ms, tests 2.13s, environment 1.49s, prepare 304ms)
 --- stderr ---
 
 ========================================================================
-[e2e] exit_code=0 duration_s=33.453
+[e2e] exit_code=0 duration_s=38.141
 $ D:\ClawHunt\deliverables\p18840-fixloop-repair-changes\.venv\Scripts\python.exe -m pytest -q verifier/e2e -p no:cacheprovider
 --- stdout ---
 ...............                                                          [100%]
-15 passed in 32.04s
+15 passed in 36.37s
 --- stderr ---
 ```
-

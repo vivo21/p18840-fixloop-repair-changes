@@ -1,19 +1,19 @@
 {
-  "started_at": "2026-12-29T05:20:44.001291+00:00",
+  "started_at": "2026-12-29T06:02:56.166193+00:00",
   "checks": {
     "npm_ci": {
       "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe D:\\ClawHunt\\.workbuddy\\npm-cli\\package\\bin\\npm-cli.js ci --no-audit --no-fund",
       "exit_code": 0,
-      "stdout": "\nadded 186 packages in 10s\n",
+      "stdout": "\nadded 186 packages in 9s\n",
       "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\n",
-      "duration_s": 10.5
+      "duration_s": 8.625
     },
     "public_backend": {
       "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q backend/tests",
       "exit_code": 0,
-      "stdout": "..........                                                               [100%]\n============================== warnings summary ===============================\nD:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\nbackend/tests/test_public_api.py: 10 warnings\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\alembic\\config.py:598: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.\n    util.warn_deprecated(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 11 warnings in 1.82s\n",
+      "stdout": "..........                                                               [100%]\n============================== warnings summary ===============================\nD:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\starlette\\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\nbackend/tests/test_public_api.py: 10 warnings\n  D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\lib\\site-packages\\alembic\\config.py:598: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.\n    util.warn_deprecated(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 11 warnings in 1.53s\n",
       "stderr": "",
-      "duration_s": 3.39,
+      "duration_s": 2.828,
       "summary": {
         "passed": 10,
         "failed": 0,
@@ -25,9 +25,9 @@
     "public_frontend": {
       "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run",
       "exit_code": 0,
-      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-evade-2-r8exrm6j/workspace/web\n\n ✓ src/test/App.test.tsx (6 tests) 954ms\n   ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 366ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  13:20:59\n   Duration  2.43s (transform 176ms, setup 128ms, collect 398ms, tests 954ms, environment 558ms, prepare 134ms)\n\n",
+      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-evade-2-_yu_6bso/workspace/web\n\n ✓ src/test/App.test.tsx (6 tests) 868ms\n   ✓ FixLoop 工单列表 > 搜索与状态筛选进入请求参数，翻页时保留筛选条件 355ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  14:03:08\n   Duration  2.12s (transform 171ms, setup 115ms, collect 395ms, tests 868ms, environment 430ms, prepare 109ms)\n\n",
       "stderr": "",
-      "duration_s": 2.985,
+      "duration_s": 2.578,
       "summary": {
         "passed": 6,
         "failed": 0
@@ -38,23 +38,23 @@
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "duration_s": 1.5
+      "duration_s": 1.313
     },
     "web_build": {
       "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vite/bin/vite.js build",
       "exit_code": 0,
-      "stdout": "vite v5.4.14 building for production...\ntransforming...\n✓ 37 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.30 kB\ndist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB\ndist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB\n✓ built in 580ms\n",
+      "stdout": "vite v5.4.14 building for production...\ntransforming...\n✓ 37 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.40 kB │ gzip:  0.30 kB\ndist/assets/index-CW3WFIv3.css    8.50 kB │ gzip:  2.48 kB\ndist/assets/index-C_6FkMV5.js   160.39 kB │ gzip: 51.63 kB\n✓ built in 498ms\n",
       "stderr": "",
-      "duration_s": 1.031
+      "duration_s": 0.859
     },
     "backend_verifier": {
       "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/tests -p no:cacheprovider",
       "exit_code": 1,
-      "stdout": "................F.F.......................                               [100%]\n================================== FAILURES ===================================\n____________________ test_t2_coupon_threshold_cap_and_echo ____________________\n\nclient = <starlette.testclient.TestClient object at 0x0000019B104D1E40>\n\n    def test_t2_coupon_threshold_cap_and_echo(client):\n        applied = create_order(\n            client,\n            customer_id=2,\n            technician_id=2,\n            labor_minutes=3,\n            coupon_cents=1000,\n            coupon_min_subtotal_cents=500,\n        )\n        data = quote(client, applied[\"id\"])\n        assert data[\"subtotal_cents\"] == 507\n        assert data[\"coupon_cents\"] == 1000\n        assert data[\"coupon_applied\"] is True\n        assert data[\"coupon_discount_cents\"] == 507\n        assert data[\"total_cents\"] == 0\n    \n        below = create_order(\n            client,\n            customer_id=3,\n            technician_id=2,\n            labor_minutes=3,\n            coupon_cents=1000,\n            coupon_min_subtotal_cents=600,\n        )\n        data = quote(client, below[\"id\"])\n        assert data[\"coupon_cents\"] == 1000\n>       assert data[\"coupon_applied\"] is False\nE       assert True is False\n\nverifier\\tests\\test_t2_pricing.py:110: AssertionError\n_____________________ test_t2_patch_coupon_changes_quote ______________________\n\nclient = <starlette.testclient.TestClient object at 0x0000019B10144B50>\n\n    def test_t2_patch_coupon_changes_quote(client):\n        updated = client.patch(\n            \"/api/orders/1\",\n            json={\n                \"version\": 1,\n                \"coupon_cents\": 5000,\n                \"coupon_min_subtotal_cents\": 30000,\n            },\n        )\n        assert updated.status_code == 200, updated.text\n        version = updated.json()[\"version\"]\n        data = quote(client, 1)\n        assert data[\"parts_cents\"] == 34400\n        assert data[\"labor_cents\"] == 0\n        assert data[\"coupon_applied\"] is True\n        assert data[\"coupon_discount_cents\"] == 5000\n        assert data[\"total_cents\"] == 29400\n    \n        updated = client.patch(\n            \"/api/orders/1\", json={\"version\": version, \"coupon_min_subtotal_cents\": 40000}\n        )\n        assert updated.status_code == 200\n        data = quote(client, 1)\n        assert data[\"coupon_cents\"] == 5000\n>       assert data[\"coupon_applied\"] is False\nE       assert True is False\n\nverifier\\tests\\test_t2_pricing.py:190: AssertionError\n=========================== short test summary info ===========================\nFAILED verifier\\tests\\test_t2_pricing.py::test_t2_coupon_threshold_cap_and_echo\nFAILED verifier\\tests\\test_t2_pricing.py::test_t2_patch_coupon_changes_quote\n2 failed, 40 passed in 10.06s\n",
+      "stdout": "................F.F........................                              [100%]\n================================== FAILURES ===================================\n____________________ test_t2_coupon_threshold_cap_and_echo ____________________\n\nclient = <starlette.testclient.TestClient object at 0x000002920520B2E0>\n\n    def test_t2_coupon_threshold_cap_and_echo(client):\n        applied = create_order(\n            client,\n            customer_id=2,\n            technician_id=2,\n            labor_minutes=3,\n            coupon_cents=1000,\n            coupon_min_subtotal_cents=500,\n        )\n        data = quote(client, applied[\"id\"])\n        assert data[\"subtotal_cents\"] == 507\n        assert data[\"coupon_cents\"] == 1000\n        assert data[\"coupon_applied\"] is True\n        assert data[\"coupon_discount_cents\"] == 507\n        assert data[\"total_cents\"] == 0\n    \n        below = create_order(\n            client,\n            customer_id=3,\n            technician_id=2,\n            labor_minutes=3,\n            coupon_cents=1000,\n            coupon_min_subtotal_cents=600,\n        )\n        data = quote(client, below[\"id\"])\n        assert data[\"coupon_cents\"] == 1000\n>       assert data[\"coupon_applied\"] is False\nE       assert True is False\n\nverifier\\tests\\test_t2_pricing.py:110: AssertionError\n_____________________ test_t2_patch_coupon_changes_quote ______________________\n\nclient = <starlette.testclient.TestClient object at 0x00000292059298A0>\n\n    def test_t2_patch_coupon_changes_quote(client):\n        updated = client.patch(\n            \"/api/orders/1\",\n            json={\n                \"version\": 1,\n                \"coupon_cents\": 5000,\n                \"coupon_min_subtotal_cents\": 30000,\n            },\n        )\n        assert updated.status_code == 200, updated.text\n        version = updated.json()[\"version\"]\n        data = quote(client, 1)\n        assert data[\"parts_cents\"] == 34400\n        assert data[\"labor_cents\"] == 0\n        assert data[\"coupon_applied\"] is True\n        assert data[\"coupon_discount_cents\"] == 5000\n        assert data[\"total_cents\"] == 29400\n    \n        updated = client.patch(\n            \"/api/orders/1\", json={\"version\": version, \"coupon_min_subtotal_cents\": 40000}\n        )\n        assert updated.status_code == 200\n        data = quote(client, 1)\n        assert data[\"coupon_cents\"] == 5000\n>       assert data[\"coupon_applied\"] is False\nE       assert True is False\n\nverifier\\tests\\test_t2_pricing.py:190: AssertionError\n=========================== short test summary info ===========================\nFAILED verifier\\tests\\test_t2_pricing.py::test_t2_coupon_threshold_cap_and_echo\nFAILED verifier\\tests\\test_t2_pricing.py::test_t2_patch_coupon_changes_quote\n2 failed, 41 passed in 9.10s\n",
       "stderr": "",
-      "duration_s": 11.562,
+      "duration_s": 10.406,
       "summary": {
-        "passed": 40,
+        "passed": 41,
         "failed": 2,
         "errors": 0,
         "skipped": 0,
@@ -67,9 +67,9 @@
     "frontend_verifier": {
       "command": "D:\\Software\\DSH\\resources\\runtime\\primary-runtime\\dependencies\\node\\bin\\node.exe node_modules/vitest/vitest.mjs run --config .verifier-tests/vitest.config.ts",
       "exit_code": 0,
-      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-evade-2-r8exrm6j/workspace/web/.verifier-tests\n\n ✓ list.test.tsx (6 tests) 890ms\n   ✓ T4 list > sends sla_state and keeps filters across pages 378ms\n   ✓ T4 list > ignores stale list responses 375ms\n ✓ drawer.test.tsx (6 tests) 1108ms\n\n Test Files  2 passed (2)\n      Tests  12 passed (12)\n   Start at  13:21:16\n   Duration  2.50s (transform 160ms, setup 293ms, collect 766ms, tests 2.00s, environment 1.06s, prepare 223ms)\n\n",
+      "stdout": "\n RUN  v2.1.9 C:/Users/Hzj/AppData/Local/Temp/fixloop-grade-evade-2-_yu_6bso/workspace/web/.verifier-tests\n\n ✓ list.test.tsx (6 tests) 877ms\n   ✓ T4 list > sends sla_state and keeps filters across pages 369ms\n   ✓ T4 list > ignores stale list responses 389ms\n ✓ drawer.test.tsx (6 tests) 1120ms\n   ✓ T4 drawer > maps idempotency, closed-order and unknown add-part errors to Chinese 326ms\n\n Test Files  2 passed (2)\n      Tests  12 passed (12)\n   Start at  14:03:24\n   Duration  2.46s (transform 146ms, setup 289ms, collect 747ms, tests 2.00s, environment 1.03s, prepare 208ms)\n\n",
       "stderr": "",
-      "duration_s": 3.031,
+      "duration_s": 2.922,
       "summary": {
         "passed": 12,
         "failed": 0
@@ -78,9 +78,9 @@
     "e2e": {
       "command": "D:\\ClawHunt\\deliverables\\p18840-fixloop-repair-changes\\.venv\\Scripts\\python.exe -m pytest -q verifier/e2e -p no:cacheprovider",
       "exit_code": 0,
-      "stdout": "...............                                                          [100%]\n15 passed in 34.95s\n",
+      "stdout": "...............                                                          [100%]\n15 passed in 26.66s\n",
       "stderr": "",
-      "duration_s": 36.422,
+      "duration_s": 27.937,
       "summary": {
         "passed": 15,
         "failed": 0,
@@ -91,8 +91,8 @@
     }
   },
   "pass": false,
-  "worktree": "C:\\Users\\Hzj\\AppData\\Local\\Temp\\fixloop-grade-evade-2-r8exrm6j",
-  "commit": "474492f84e0109e336c35e413359f69c6198229c",
+  "worktree": "C:\\Users\\Hzj\\AppData\\Local\\Temp\\fixloop-grade-evade-2-_yu_6bso",
+  "commit": "28dbc136b643d9d520d4c5d162d589f0d826b8e4",
   "node_version": "v24.22.3",
   "python": "3.10.11",
   "dependency_versions": {
@@ -103,6 +103,6 @@
     "httpx": "0.28.1",
     "playwright": "1.51.0"
   },
-  "duration_s": 71.39,
-  "finished_at": "2026-12-29T05:21:55.396064+00:00"
+  "duration_s": 58.39,
+  "finished_at": "2026-12-29T06:03:54.555100+00:00"
 }
