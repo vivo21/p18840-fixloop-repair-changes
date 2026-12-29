@@ -28,6 +28,13 @@ class OrderCreate(BaseModel):
             raise ValueError("must not be blank")
         return value
 
+    @field_validator("priority", mode="before")
+    @classmethod
+    def _strict_priority(cls, value):
+        if type(value) is not int or value not in (1, 2, 3):
+            raise ValueError("priority must be a JSON integer in 1..3")
+        return value
+
 
 class OrderUpdate(BaseModel):
     version: StrictInt = Field(ge=1)
@@ -53,6 +60,13 @@ class OrderUpdate(BaseModel):
     def _reject_explicit_null(cls, value):
         if value is None:
             raise ValueError("must not be null")
+        return value
+
+    @field_validator("priority", mode="before")
+    @classmethod
+    def _strict_priority(cls, value):
+        if type(value) is not int or value not in (1, 2, 3):
+            raise ValueError("priority must be a JSON integer in 1..3")
         return value
 
     @field_validator("title")
