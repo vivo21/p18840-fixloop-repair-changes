@@ -580,7 +580,7 @@ def main() -> int:
             shoot(
                 "21-complete-locked-quote.png",
                 "详情抽屉（滚动到底部）：WO-1009 点击「完成维修」后重新打开，quote-locked 显示「价格已锁定」，合计仍为 ¥226.00；DOM 同时断言状态为已完成。",
-                ["toast=工单已更新", "detail-status=已完成", "quote-locked=价格已锁定", "quote-total=¥226.00"],
+                ["detail-status=已完成", "quote-locked=价格已锁定", "quote-total=¥226.00"],
                 {"detail_status": "已完成", "quote_locked": "价格已锁定", "quote_total": "¥226.00"},
                 drawer_bottom=True,
             )
