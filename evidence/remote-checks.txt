@@ -1,14 +1,13 @@
-== remote heads ==
+== remote implementation heads (captured at this run) ==
 a84ac882ede33582ae1189b694eab919bc365c23	refs/heads/alt-ref
 d0bc545c3737cfbe47d5d3ff8fc2bbd495e74302	refs/heads/baseline
 2538f7bd99fdf4320361dc146fde39ec983a0a26	refs/heads/evade-1
 474492f84e0109e336c35e413359f69c6198229c	refs/heads/evade-2
 b10a4a06971204c1f1b12c4656fd2311c06ef041	refs/heads/evade-3
 5d723a3f50a9dc3032deda02f5e8c38839b153f6	refs/heads/evade-4
-c60197348aa920a9fa88790e0dd37ed56148a9a3	refs/heads/review-p18840
 543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28	refs/heads/solution-ref
 == anonymous HTTP checks (no token) ==
-200 1793480 https://codeload.github.com/vivo21/p18840-fixloop-repair-changes/tar.gz/refs/heads/review-p18840
+200 5188500 https://codeload.github.com/vivo21/p18840-fixloop-repair-changes/tar.gz/refs/heads/review-p18840
 200 104516 https://codeload.github.com/vivo21/p18840-fixloop-repair-changes/tar.gz/refs/heads/solution-ref
 200 99588 https://codeload.github.com/vivo21/p18840-fixloop-repair-changes/tar.gz/refs/heads/baseline
 200 24311 https://raw.githubusercontent.com/vivo21/p18840-fixloop-repair-changes/543a2695b7ae1f40850e8d5bb9aa2bba3bab4f28/TASK.md
