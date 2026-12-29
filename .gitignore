@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+.verifier-tests/
+verifier/.tmp/
+evidence/tmp/
+workspace/data/*
+!workspace/data/.gitkeep

@@ -1,0 +1,52 @@
+"""请求体模型（v1）。"""
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+Priority = Literal[1, 2, 3]
+OrderStatus = Literal["open", "assigned", "in_progress", "completed", "cancelled"]
+
+
+class OrderCreate(BaseModel):
+    customer_id: int = Field(ge=1)
+    title: str = Field(min_length=1, max_length=120)
+    appliance: str = Field(min_length=1, max_length=60)
+    priority: Priority = 2
+    technician_id: int | None = Field(default=None, ge=1)
+    scheduled_at: str | None = None
+    labor_minutes: int = Field(default=0, ge=0, le=600)
+
+    @field_validator("title", "appliance")
+    @classmethod
+    def _strip(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("must not be blank")
+        return value
+
+
+class OrderUpdate(BaseModel):
+    version: int = Field(ge=1)
+    title: str | None = Field(default=None, min_length=1, max_length=120)
+    priority: Priority | None = None
+    technician_id: int | None = Field(default=None, ge=1)
+    scheduled_at: str | None = None
+    labor_minutes: int | None = Field(default=None, ge=0, le=600)
+    status: OrderStatus | None = None
+
+    @field_validator("title")
+    @classmethod
+    def _strip(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        if not value:
+            raise ValueError("must not be blank")
+        return value
+
+
+class PartAdd(BaseModel):
+    part_id: int = Field(ge=1)
+    qty: int = Field(ge=1, le=99)
