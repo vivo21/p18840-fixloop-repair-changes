@@ -52,6 +52,11 @@ def test_t5_patch_rejects_invalid_types_and_ranges_without_side_effects(harness,
         ("title", 123),
         ("priority", 0),
         ("priority", 4),
+        ("priority", True),
+        ("priority", False),
+        ("priority", 1.0),
+        ("priority", 2.0),
+        ("priority", 3.0),
         ("priority", "1"),
         ("priority", 1.5),
         ("priority", "high"),
@@ -131,6 +136,11 @@ def test_t5_create_rejects_null_types_and_ranges_without_side_effects(client):
         ("coupon_min_subtotal_cents", -1),
         ("coupon_min_subtotal_cents", 1000001),
         ("priority", 4),
+        ("priority", True),
+        ("priority", False),
+        ("priority", 1.0),
+        ("priority", 2.0),
+        ("priority", 3.0),
         ("priority", 1.5),
         ("labor_minutes", 601),
         ("labor_minutes", "30"),
@@ -153,3 +163,32 @@ def test_t5_create_rejects_null_types_and_ranges_without_side_effects(client):
     assert valid.json()["status"] == "open"
     assert valid.json()["technician"] is None
     assert valid.json()["scheduled_at"] is None
+
+
+def test_t5_priority_rejects_bool_and_float_for_create_and_patch(harness, client):
+    """R2-D1: priority 只接受 JSON 整数 1/2/3；true/false/1.0/2.0/3.0 均 422 且无副作用。"""
+    values = [True, False, 1.0, 2.0, 3.0]
+    for value in values:
+        response = client.post(
+            "/api/orders", json={**BASE_ORDER_PAYLOAD, "priority": value}
+        )
+        assert_json_422(response)
+        assert client.get("/api/orders", params={"page_size": 50}).json()["total"] == 16
+        assert harness.scalar("SELECT COUNT(*) FROM work_orders") == 16
+
+    before = harness.query(
+        "SELECT version, priority FROM work_orders WHERE id = 1"
+    )[0]
+    assert before == {"version": 1, "priority": 2}
+    for value in values:
+        response = client.patch(
+            "/api/orders/1", json={"version": 1, "priority": value}
+        )
+        assert_json_422(response)
+        detail = client.get("/api/orders/1").json()
+        assert detail["version"] == 1
+        assert detail["priority"] == 2
+        row = harness.query(
+            "SELECT version, priority FROM work_orders WHERE id = 1"
+        )[0]
+        assert row == {"version": 1, "priority": 2}
