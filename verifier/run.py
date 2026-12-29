@@ -301,7 +301,7 @@ def main() -> int:
             )
             shutil.rmtree(temporary_worktree, ignore_errors=True)
             subprocess.run(["git", "-C", str(SOURCE_ROOT), "worktree", "prune"], capture_output=True)
-        if args.result_json:
+        if args.result_json and not args.branch:
             target = Path(args.result_json).resolve()
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
