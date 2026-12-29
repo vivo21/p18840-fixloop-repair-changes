@@ -100,7 +100,7 @@ def test_t5_patch_clearable_fields_keep_clear_semantics(client):
 
     second = client.patch("/api/orders/1", json={"version": 2, "technician_id": None})
     assert second.status_code == 200, second.text
-    assert second.json()["technician_id"] is None
+    assert second.json()["technician"] is None
     assert second.json()["status"] == "open"
     assert second.json()["version"] == 3
 
