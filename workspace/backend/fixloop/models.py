@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -38,6 +38,7 @@ class Part(Base):
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     unit_price_cents: Mapped[int] = mapped_column(Integer, nullable=False)
     stock_qty: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    reserved_qty: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
 
     lines: Mapped[list["OrderPart"]] = relationship(back_populates="part")
 
@@ -57,6 +58,13 @@ class WorkOrder(Base):
     )
     scheduled_at: Mapped[datetime | None] = mapped_column(DateTime(), nullable=True)
     labor_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    coupon_cents: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    coupon_min_subtotal_cents: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0
+    )
+    total_cents: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    price_snapshot_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sla_due_at: Mapped[datetime | None] = mapped_column(DateTime(), nullable=True)
     version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     created_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False)
@@ -81,7 +89,27 @@ class OrderPart(Base):
     order_id: Mapped[int] = mapped_column(ForeignKey("work_orders.id"), nullable=False)
     part_id: Mapped[int] = mapped_column(ForeignKey("parts.id"), nullable=False)
     qty: Mapped[int] = mapped_column(Integer, nullable=False)
+    reserved_qty: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     added_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False)
 
     order: Mapped["WorkOrder"] = relationship(back_populates="parts")
     part: Mapped["Part"] = relationship(back_populates="lines", lazy="joined")
+
+
+class Holiday(Base):
+    __tablename__ = "holidays"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    date: Mapped[str] = mapped_column(String(10), nullable=False, unique=True)
+    name: Mapped[str] = mapped_column(String(40), nullable=False)
+
+
+class IdempotencyKey(Base):
+    __tablename__ = "idempotency_keys"
+
+    key: Mapped[str] = mapped_column(String(128), primary_key=True)
+    order_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    part_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    qty: Mapped[int] = mapped_column(Integer, nullable=False)
+    response_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False)
