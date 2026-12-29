@@ -1,4 +1,10 @@
-import { LEVEL_LABELS, PRIORITY_LABELS, STATUS_LABELS, formatDateTime } from "../labels";
+import {
+  LEVEL_LABELS,
+  PRIORITY_LABELS,
+  SLA_LABELS,
+  STATUS_LABELS,
+  formatDateTime,
+} from "../labels";
 import type { OrderListItem } from "../types";
 
 interface OrdersTableProps {
@@ -44,6 +50,7 @@ export default function OrdersTable({
             <th>客户</th>
             <th>状态</th>
             <th>优先级</th>
+            <th>响应时限</th>
             <th>维修师傅</th>
             <th>创建时间</th>
           </tr>
@@ -81,6 +88,19 @@ export default function OrdersTable({
                 >
                   {PRIORITY_LABELS[order.priority]}
                 </span>
+              </td>
+              <td>
+                <div className="sla-cell">
+                  <span
+                    className={`badge badge-sla sla-${order.sla_state ?? "on_track"}`}
+                    data-testid="order-sla"
+                  >
+                    {order.sla_state ? SLA_LABELS[order.sla_state] : "—"}
+                  </span>
+                  <span className="sla-due" data-testid="order-sla-due">
+                    {order.sla_due_at ? formatDateTime(order.sla_due_at) : "—"}
+                  </span>
+                </div>
               </td>
               <td>
                 {order.technician

@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..deps import get_session
-from ..models import Customer, Part, Technician
+from ..models import Customer, Holiday, Part, Technician
 from ..services import serialize_part
 
 router = APIRouter(prefix="/api")
@@ -42,3 +42,9 @@ def list_technicians(session: Session = Depends(get_session)):
 def list_parts(session: Session = Depends(get_session)):
     rows = session.scalars(select(Part).order_by(Part.id)).all()
     return {"items": [serialize_part(row) for row in rows]}
+
+
+@router.get("/holidays")
+def list_holidays(session: Session = Depends(get_session)):
+    rows = session.scalars(select(Holiday).order_by(Holiday.date)).all()
+    return {"items": [{"date": row.date, "name": row.name} for row in rows]}

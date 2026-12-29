@@ -17,6 +17,8 @@ class OrderCreate(BaseModel):
     technician_id: int | None = Field(default=None, ge=1)
     scheduled_at: str | None = None
     labor_minutes: int = Field(default=0, ge=0, le=600)
+    coupon_cents: int = Field(default=0, ge=0, le=100000)
+    coupon_min_subtotal_cents: int = Field(default=0, ge=0, le=1000000)
 
     @field_validator("title", "appliance")
     @classmethod
@@ -35,6 +37,23 @@ class OrderUpdate(BaseModel):
     scheduled_at: str | None = None
     labor_minutes: int | None = Field(default=None, ge=0, le=600)
     status: OrderStatus | None = None
+    coupon_cents: int | None = Field(default=None, ge=0, le=100000)
+    coupon_min_subtotal_cents: int | None = Field(default=None, ge=0, le=1000000)
+
+    @field_validator(
+        "title",
+        "priority",
+        "labor_minutes",
+        "status",
+        "coupon_cents",
+        "coupon_min_subtotal_cents",
+        mode="before",
+    )
+    @classmethod
+    def _reject_explicit_null(cls, value):
+        if value is None:
+            raise ValueError("must not be null")
+        return value
 
     @field_validator("title")
     @classmethod
