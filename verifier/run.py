@@ -54,15 +54,12 @@ def count_pytest(output: str):
 
 def count_vitest(output: str):
     passed = failed = 0
-    match = re.search(r"Tests\s+(\d+) passed", output)
-    if match:
-        passed = int(match.group(1))
-    failed = len(re.findall(r"×", output))
     tests_line = re.search(r"Tests\s+(.+)", output)
-    if tests_line and "failed" in tests_line.group(1):
+    if tests_line:
+        passed_match = re.search(r"(\d+) passed", tests_line.group(1))
         failed_match = re.search(r"(\d+) failed", tests_line.group(1))
-        if failed_match:
-            failed = int(failed_match.group(1))
+        passed = int(passed_match.group(1)) if passed_match else 0
+        failed = int(failed_match.group(1)) if failed_match else 0
     return {"passed": passed, "failed": failed}
 
 
