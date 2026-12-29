@@ -29,7 +29,36 @@ export function installFetch(
       body,
     };
     calls.push(call);
-    const reply = await handler(call);
+    const replyPromise = Promise.resolve(handler(call));
+    const signal = init?.signal;
+    const reply = await new Promise<MockReply>((resolve, reject) => {
+      if (signal) {
+        if (signal.aborted) {
+          const error = new Error("Aborted");
+          error.name = "AbortError";
+          reject(error);
+          return;
+        }
+        const onAbort = () => {
+          const error = new Error("Aborted");
+          error.name = "AbortError";
+          reject(error);
+        };
+        signal.addEventListener("abort", onAbort, { once: true });
+        replyPromise.then(
+          (value) => {
+            signal.removeEventListener("abort", onAbort);
+            resolve(value);
+          },
+          (error) => {
+            signal.removeEventListener("abort", onAbort);
+            reject(error);
+          },
+        );
+        return;
+      }
+      replyPromise.then(resolve, reject);
+    });
     const status = reply.status ?? 200;
     return {
       ok: status >= 200 && status < 300,
