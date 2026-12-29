@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ApiError,
   addOrderPart,
@@ -12,6 +12,7 @@ import {
   LEVEL_LABELS,
   MEMBER_LABELS,
   PRIORITY_LABELS,
+  SLA_LABELS,
   STATUS_LABELS,
   errorMessage,
   formatCents,
@@ -23,6 +24,24 @@ interface OrderDrawerProps {
   orderId: number | null;
   onClose: () => void;
   onUpdated: (message: string) => void;
+}
+
+interface PartIntent {
+  orderId: number;
+  partId: number;
+  qty: number;
+  key: string;
+}
+
+let keyCounter = 0;
+
+function newIdempotencyKey(): string {
+  const cryptoObj = globalThis.crypto as Crypto | undefined;
+  if (cryptoObj && typeof cryptoObj.randomUUID === "function") {
+    return cryptoObj.randomUUID();
+  }
+  keyCounter += 1;
+  return `fixloop-${Date.now()}-${keyCounter}`;
 }
 
 export default function OrderDrawer({
@@ -41,12 +60,22 @@ export default function OrderDrawer({
   const [selectedPartId, setSelectedPartId] = useState("");
   const [qty, setQty] = useState("1");
   const [assignTechId, setAssignTechId] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [statusBusy, setStatusBusy] = useState(false);
+  const inFlightRef = useRef(false);
+  const statusBusyRef = useRef(false);
+  const intentRef = useRef<PartIntent | null>(null);
 
   useEffect(() => {
     if (orderId === null) {
       return;
     }
     let cancelled = false;
+    intentRef.current = null;
+    inFlightRef.current = false;
+    statusBusyRef.current = false;
+    setSubmitting(false);
+    setStatusBusy(false);
     setLoading(true);
     setDetailError("");
     setDrawerError("");
@@ -98,28 +127,55 @@ export default function OrderDrawer({
     setParts(partData.items);
   }
 
+  function idempotencyKeyFor(currentOrderId: number, partId: number, quantity: number) {
+    const current = intentRef.current;
+    if (
+      current &&
+      current.orderId === currentOrderId &&
+      current.partId === partId &&
+      current.qty === quantity
+    ) {
+      return current.key;
+    }
+    const next: PartIntent = {
+      orderId: currentOrderId,
+      partId,
+      qty: quantity,
+      key: newIdempotencyKey(),
+    };
+    intentRef.current = next;
+    return next.key;
+  }
+
   async function handleAddPart() {
-    if (!order) return;
+    if (!order || inFlightRef.current) return;
     const partId = Number(selectedPartId);
     const quantity = Number(qty);
     if (!partId || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       setPartsError("请输入有效的备件和数量");
       return;
     }
+    inFlightRef.current = true;
+    setSubmitting(true);
     setPartsError("");
+    const key = idempotencyKeyFor(order.id, partId, quantity);
     try {
-      await addOrderPart(order.id, { part_id: partId, qty: quantity });
+      await addOrderPart(order.id, { part_id: partId, qty: quantity }, key);
+      intentRef.current = null;
       onUpdated("备件已添加");
       await refresh(order.id);
       setQty("1");
     } catch (error) {
       const code = error instanceof ApiError ? error.code : "request_failed";
       setPartsError(errorMessage(code));
+    } finally {
+      inFlightRef.current = false;
+      setSubmitting(false);
     }
   }
 
   async function handleStatus(target: string) {
-    if (!order) return;
+    if (!order || statusBusyRef.current) return;
     const payload: Record<string, unknown> = {
       version: order.version,
       status: target,
@@ -131,6 +187,8 @@ export default function OrderDrawer({
       }
       payload.technician_id = Number(assignTechId);
     }
+    statusBusyRef.current = true;
+    setStatusBusy(true);
     setDrawerError("");
     try {
       await updateOrder(order.id, payload);
@@ -139,6 +197,9 @@ export default function OrderDrawer({
     } catch (error) {
       const code = error instanceof ApiError ? error.code : "request_failed";
       setDrawerError(errorMessage(code));
+    } finally {
+      statusBusyRef.current = false;
+      setStatusBusy(false);
     }
   }
 
@@ -221,6 +282,23 @@ export default function OrderDrawer({
                   </dd>
                 </div>
                 <div>
+                  <dt>响应时限</dt>
+                  <dd>
+                    <span
+                      className={`badge badge-sla sla-${order.sla_state ?? "on_track"}`}
+                      data-testid="detail-sla-state"
+                    >
+                      {order.sla_state ? SLA_LABELS[order.sla_state] : "—"}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>到期时间</dt>
+                  <dd data-testid="detail-sla-due">
+                    {formatDateTime(order.sla_due_at)}
+                  </dd>
+                </div>
+                <div>
                   <dt>预约时间</dt>
                   <dd data-testid="detail-scheduled">
                     {formatDateTime(order.scheduled_at)}
@@ -252,6 +330,7 @@ export default function OrderDrawer({
                       className="button button-primary"
                       data-testid="action-assign"
                       type="button"
+                      disabled={statusBusy}
                       onClick={() => handleStatus("assigned")}
                     >
                       派单
@@ -263,6 +342,7 @@ export default function OrderDrawer({
                     className="button button-primary"
                     data-testid="action-start"
                     type="button"
+                    disabled={statusBusy}
                     onClick={() => handleStatus("in_progress")}
                   >
                     开始维修
@@ -273,6 +353,7 @@ export default function OrderDrawer({
                     className="button button-primary"
                     data-testid="action-complete"
                     type="button"
+                    disabled={statusBusy}
                     onClick={() => handleStatus("completed")}
                   >
                     完成维修
@@ -283,6 +364,7 @@ export default function OrderDrawer({
                     className="button button-danger"
                     data-testid="action-cancel"
                     type="button"
+                    disabled={statusBusy}
                     onClick={() => handleStatus("cancelled")}
                   >
                     取消工单
@@ -335,6 +417,7 @@ export default function OrderDrawer({
                   className="button button-primary"
                   data-testid="add-part-submit"
                   type="button"
+                  disabled={submitting}
                   onClick={handleAddPart}
                 >
                   添加备件
@@ -361,27 +444,26 @@ export default function OrderDrawer({
                       {formatCents(quote.labor_cents)}
                     </span>
                   </div>
-                  {quote.member_discount_cents !== undefined && (
-                    <div className="quote-row quote-discount">
-                      <span>会员优惠</span>
-                      <span data-testid="quote-member-discount">
-                        {formatCents(quote.member_discount_cents)}
-                      </span>
-                    </div>
-                  )}
-                  {quote.coupon_discount_cents !== undefined && (
-                    <div className="quote-row quote-discount">
-                      <span>优惠券抵扣</span>
-                      <span data-testid="quote-coupon">
-                        {formatCents(quote.coupon_discount_cents)}
-                      </span>
-                    </div>
-                  )}
+                  <div className="quote-row quote-discount">
+                    <span>会员优惠</span>
+                    <span data-testid="quote-member-discount">
+                      {formatCents(quote.member_discount_cents ?? 0)}
+                    </span>
+                  </div>
+                  <div className="quote-row quote-discount">
+                    <span>优惠券抵扣</span>
+                    <span data-testid="quote-coupon">
+                      {formatCents(quote.coupon_discount_cents ?? 0)}
+                    </span>
+                  </div>
                   <div className="quote-row quote-total">
                     <span>合计</span>
                     <span data-testid="quote-total">
                       {formatCents(quote.total_cents)}
                     </span>
+                  </div>
+                  <div className="quote-lock" data-testid="quote-locked">
+                    {quote.locked ? "价格已锁定" : ""}
                   </div>
                 </div>
               )}

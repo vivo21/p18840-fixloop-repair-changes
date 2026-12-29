@@ -378,6 +378,53 @@ button:disabled {
   color: #475467;
 }
 
+.sla-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.sla-due {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.badge-sla {
+  background: #eef2f7;
+  color: #475467;
+}
+
+.badge-sla.sla-on_track {
+  background: #e2f3f1;
+  color: #0f6b65;
+}
+
+.badge-sla.sla-breached {
+  background: #fde8e6;
+  color: var(--danger);
+}
+
+.badge-sla.sla-met {
+  background: #e7f7ea;
+  color: #18794e;
+}
+
+.badge-sla.sla-cancelled {
+  background: #f2f4f7;
+  color: #667085;
+}
+
+.quote-lock {
+  min-height: 20px;
+  margin-top: 8px;
+  color: var(--brand-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
 .priority-1 {
   background: #fde8e6;
   color: var(--danger);
